@@ -22,5 +22,41 @@
       "$type": "shadow",
       "$description": "模态框 — 明显浮起"
     }
+  },
+  "shadow": {
+    "light": {
+      "sm": {
+        "$value": "0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04)",
+        "$type": "shadow",
+        "$description": "Light 模式微浮起阴影"
+      },
+      "md": {
+        "$value": "0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05)",
+        "$type": "shadow",
+        "$description": "Light 模式中等浮起阴影"
+      },
+      "lg": {
+        "$value": "0 12px 32px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.06)",
+        "$type": "shadow",
+        "$description": "Light 模式高浮起阴影"
+      }
+    },
+    "dark": {
+      "sm": {
+        "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.45)",
+        "$type": "shadow",
+        "$description": "Dark 模式微浮起阴影（含顶部 1px 镜面内高光）"
+      },
+      "md": {
+        "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.55)",
+        "$type": "shadow",
+        "$description": "Dark 模式中等浮起阴影（含顶部 1px 镜面内高光）"
+      },
+      "lg": {
+        "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 40px rgba(0, 0, 0, 0.70)",
+        "$type": "shadow",
+        "$description": "Dark 模式高浮起阴影（含顶部 1px 镜面内高光）"
+      }
+    }
   }
 }

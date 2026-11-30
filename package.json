@@ -1,6 +1,6 @@
 {
   "name": "hawk-brand-system",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "validate": "bash scripts/validate.sh",
     "tokens:build": "tsx scripts/build-tokens.ts",
     "tokens:check": "tsx scripts/check-tokens.ts",
     "brand:sync": "tsx scripts/brand-sync.ts",

@@ -1,15 +1,22 @@
 "use client";
 
-import React, { forwardRef } from "react";
+import React, { forwardRef, useCallback } from "react";
+import { usePointerTrack } from "@/hooks/usePointerTrack";
 
 type CardVariant = "elevated" | "outlined";
 type CardPadding = "md" | "lg";
+type CardSurface = "default" | "elevated" | "overlay";
+type CardFx = "none" | "glow" | "glow-border" | "grid" | "crosshair";
 
 export interface CardProps extends React.HTMLAttributes<HTMLElement> {
   /** Visual variant. "elevated" uses shadow, "outlined" uses border only. */
   variant?: CardVariant;
   /** Internal padding preset. */
   padding?: CardPadding;
+  /** Semantic surface hierarchy level. */
+  surface?: CardSurface;
+  /** Optional 60fps pointer-tracked micro-FX. */
+  fx?: CardFx;
   /** Card header content. Rendered above children with separator. */
   header?: React.ReactNode;
   /** Card footer content. Rendered below children with separator. */
@@ -42,6 +49,20 @@ const sectionPaddingStyles: Record<CardPadding, string> = {
   lg: "px-[var(--spacing-6)]",
 };
 
+const surfaceStyles: Record<CardSurface, string> = {
+  default: "bg-[var(--color-background-secondary)]",
+  elevated: "bg-[var(--color-surface-elevated)]",
+  overlay: "bg-[var(--color-surface-overlay)]",
+};
+
+const fxStyles: Record<CardFx, string | undefined> = {
+  none: undefined,
+  glow: "fx-glow",
+  "glow-border": "fx-glow-border",
+  grid: "fx-grid",
+  crosshair: "fx-crosshair",
+};
+
 /**
  * HAWK Card component.
  *
@@ -50,6 +71,8 @@ const sectionPaddingStyles: Record<CardPadding, string> = {
  *
  * - `variant` controls visual depth (shadow vs border)
  * - `padding` controls internal spacing
+ * - `surface` controls semantic surface hierarchy
+ * - `fx` controls optional 60fps pointer-tracked micro-FX
  * - `header` and `footer` are optional composition slots
  * - `className` applies to the outer `<article>` element
  */
@@ -57,6 +80,8 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   {
     variant = "elevated",
     padding = "lg",
+    surface = "default",
+    fx = "none",
     header,
     footer,
     className,
@@ -66,17 +91,33 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   },
   ref
 ) {
+  const pointerRef = usePointerTrack<HTMLElement>({ disabled: fx === "none" });
+
+  const mergedRef = useCallback(
+    (node: HTMLElement | null) => {
+      pointerRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [pointerRef, ref]
+  );
+
   return (
     <article
-      ref={ref}
+      ref={mergedRef}
       aria-label={ariaLabel}
       className={cn(
         // Base
         "rounded-[var(--radius-lg)]",
-        "bg-[var(--color-background-secondary)]",
+        surfaceStyles[surface],
         "overflow-hidden",
         // Variant
         variantStyles[variant],
+        // Optional Mouse FX
+        fxStyles[fx],
         // Custom className
         className
       )}

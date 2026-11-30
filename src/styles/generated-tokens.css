@@ -9,13 +9,24 @@
   --color-background-primary: #FFFFFF;
   --color-background-secondary: #F8F9FA;
   --color-background-tertiary: #F1F3F4;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-overlay: #FFFFFF;
+  --color-surface-input: #FFFFFF;
   --color-text-primary: #202124;
+  --color-text-reading: #33373B;
   --color-text-secondary: #5F6368;
   --color-text-disabled: #9AA0A6;
   --color-text-on-primary: #202124;
   --color-text-error: #C62828;
   --color-border-default: #DADCE0;
+  --color-border-subtle: #EAECEF;
+  --color-border-input: #CFD4DA;
   --color-border-focus: #4285F4;
+  --color-chart-1: #4285F4;
+  --color-chart-3: #D4AF37;
+  --color-chart-4: #EA4335;
+  --color-chart-5: #FBBC05;
+  --color-chart-6: #7C3AED;
   --color-brand-accent-red: #EA4335;
   --color-brand-accent-yellow: #FBBC05;
   --color-brand-accent-green: #34A853;
@@ -23,6 +34,10 @@
   --color-semantic-warning: #FBBC05;
   --color-semantic-error: #EA4335;
   --color-semantic-info: #4285F4;
+  --color-chart-2: #34A853;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.06);
   --font-family-logo: 'Plus Jakarta Sans', sans-serif;
   --font-family-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-family-body: 'Inter', sans-serif;
@@ -65,10 +80,13 @@
   --motion-duration-fast: 120ms;
   --motion-duration-normal: 200ms;
   --motion-duration-slow: 320ms;
+  --motion-duration-exit: 150ms;
   --motion-easing-default: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-in: cubic-bezier(0.4, 0, 1, 1);
   --motion-easing-out: cubic-bezier(0, 0, 0.2, 1);
   --motion-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-easing-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --elevation-none: none;
   --elevation-low: 0 1px 3px rgba(0,0,0,0.08);
   --elevation-medium: 0 4px 12px rgba(0,0,0,0.12);
@@ -78,6 +96,16 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+  --layout-sidebar-width: 240px;
+  --layout-sidebar-collapsed-width: 64px;
+  --layout-header-height: 56px;
+  --layout-header-height-mobile: 48px;
+  --layout-container-max: 1280px;
+  --layout-content-max: 768px;
+  --layout-drawer-width: 380px;
+  --layout-row-height-compact: 36px;
+  --layout-row-height: 44px;
+  --layout-row-height-comfortable: 52px;
 }
 
 [data-theme="dark"] {
@@ -87,13 +115,27 @@
   --color-background-primary: #0A0A0A;
   --color-background-secondary: #141414;
   --color-background-tertiary: #1E1E1E;
+  --color-surface-elevated: #181818;
+  --color-surface-overlay: #222222;
+  --color-surface-input: #111111;
   --color-text-primary: #EAEAEA;
+  --color-text-reading: #D6D6D6;
   --color-text-secondary: #A0A0A0;
   --color-text-disabled: #666666;
   --color-text-on-primary: #0A0A0A;
   --color-text-error: #EA4335;
   --color-border-default: #2A2A2A;
+  --color-border-subtle: #1F1F1F;
+  --color-border-input: #2E2E2E;
   --color-border-focus: #D4AF37;
+  --color-chart-1: #D4AF37;
+  --color-chart-3: #4285F4;
+  --color-chart-4: #FBBC05;
+  --color-chart-5: #EA4335;
+  --color-chart-6: #A78BFA;
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 40px rgba(0, 0, 0, 0.70);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -104,12 +146,26 @@
     --color-background-primary: #0A0A0A;
     --color-background-secondary: #141414;
     --color-background-tertiary: #1E1E1E;
+    --color-surface-elevated: #181818;
+    --color-surface-overlay: #222222;
+    --color-surface-input: #111111;
     --color-text-primary: #EAEAEA;
+    --color-text-reading: #D6D6D6;
     --color-text-secondary: #A0A0A0;
     --color-text-disabled: #666666;
     --color-text-on-primary: #0A0A0A;
     --color-text-error: #EA4335;
     --color-border-default: #2A2A2A;
+    --color-border-subtle: #1F1F1F;
+    --color-border-input: #2E2E2E;
     --color-border-focus: #D4AF37;
+    --color-chart-1: #D4AF37;
+    --color-chart-3: #4285F4;
+    --color-chart-4: #FBBC05;
+    --color-chart-5: #EA4335;
+    --color-chart-6: #A78BFA;
+    --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.45);
+    --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.55);
+    --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 40px rgba(0, 0, 0, 0.70);
   }
 }

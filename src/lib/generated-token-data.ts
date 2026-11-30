@@ -50,6 +50,18 @@ export interface FontWeightToken {
   cssVar: string;
 }
 
+export interface LayoutToken {
+  name: string;
+  value: string;
+  cssVar: string;
+}
+
+export interface ShadowToken {
+  name: string;
+  value: string;
+  cssVar: string;
+}
+
 export const COLORS_DARK: ColorToken[] = [
   {
     "name": "brand.primary",
@@ -82,9 +94,29 @@ export const COLORS_DARK: ColorToken[] = [
     "desc": "悬浮 / 弹窗背景"
   },
   {
+    "name": "surface.elevated",
+    "hex": "#181818",
+    "desc": "微抬升面板背景 — 防眩光层次"
+  },
+  {
+    "name": "surface.overlay",
+    "hex": "#222222",
+    "desc": "抽屉 / 弹出层背景"
+  },
+  {
+    "name": "surface.input",
+    "hex": "#111111",
+    "desc": "输入框内嵌背景"
+  },
+  {
     "name": "text.primary",
     "hex": "#EAEAEA",
     "desc": "主文字"
+  },
+  {
+    "name": "text.reading",
+    "hex": "#D6D6D6",
+    "desc": "长文阅读正文 — 柔和高可读对比度"
   },
   {
     "name": "text.secondary",
@@ -112,6 +144,16 @@ export const COLORS_DARK: ColorToken[] = [
     "desc": "默认边框"
   },
   {
+    "name": "border.subtle",
+    "hex": "#1F1F1F",
+    "desc": "极细分割线与低对比度边框"
+  },
+  {
+    "name": "border.input",
+    "hex": "#2E2E2E",
+    "desc": "表单输入控件边框"
+  },
+  {
     "name": "border.focus",
     "hex": "#D4AF37",
     "desc": "聚焦状态边框"
@@ -135,6 +177,36 @@ export const COLORS_DARK: ColorToken[] = [
     "name": "semantic.info",
     "hex": "#4285F4",
     "desc": "信息状态"
+  },
+  {
+    "name": "chart.1",
+    "hex": "#D4AF37",
+    "desc": "图表序列 1 — Hawk Gold"
+  },
+  {
+    "name": "chart.2",
+    "hex": "#34A853",
+    "desc": "图表序列 2 — Emerald"
+  },
+  {
+    "name": "chart.3",
+    "hex": "#4285F4",
+    "desc": "图表序列 3 — Cobalt"
+  },
+  {
+    "name": "chart.4",
+    "hex": "#FBBC05",
+    "desc": "图表序列 4 — Amber"
+  },
+  {
+    "name": "chart.5",
+    "hex": "#EA4335",
+    "desc": "图表序列 5 — Crimson"
+  },
+  {
+    "name": "chart.6",
+    "hex": "#A78BFA",
+    "desc": "图表序列 6 — Violet"
   }
 ];
 
@@ -185,9 +257,29 @@ export const COLORS_LIGHT: ColorToken[] = [
     "desc": "悬浮 / 弹窗背景"
   },
   {
+    "name": "surface.elevated",
+    "hex": "#FFFFFF",
+    "desc": "微抬升面板背景"
+  },
+  {
+    "name": "surface.overlay",
+    "hex": "#FFFFFF",
+    "desc": "抽屉 / 弹出层背景"
+  },
+  {
+    "name": "surface.input",
+    "hex": "#FFFFFF",
+    "desc": "输入框背景"
+  },
+  {
     "name": "text.primary",
     "hex": "#202124",
     "desc": "主文字"
+  },
+  {
+    "name": "text.reading",
+    "hex": "#33373B",
+    "desc": "长文阅读正文 — 柔和高可读对比度"
   },
   {
     "name": "text.secondary",
@@ -215,6 +307,16 @@ export const COLORS_LIGHT: ColorToken[] = [
     "desc": "默认边框"
   },
   {
+    "name": "border.subtle",
+    "hex": "#EAECEF",
+    "desc": "极细分割线与低对比度边框"
+  },
+  {
+    "name": "border.input",
+    "hex": "#CFD4DA",
+    "desc": "表单输入控件边框"
+  },
+  {
     "name": "border.focus",
     "hex": "#4285F4",
     "desc": "聚焦状态边框"
@@ -238,6 +340,36 @@ export const COLORS_LIGHT: ColorToken[] = [
     "name": "semantic.info",
     "hex": "#4285F4",
     "desc": "信息状态"
+  },
+  {
+    "name": "chart.1",
+    "hex": "#4285F4",
+    "desc": "图表序列 1 — Hawk Blue"
+  },
+  {
+    "name": "chart.2",
+    "hex": "#34A853",
+    "desc": "图表序列 2 — Emerald"
+  },
+  {
+    "name": "chart.3",
+    "hex": "#D4AF37",
+    "desc": "图表序列 3 — Hawk Gold"
+  },
+  {
+    "name": "chart.4",
+    "hex": "#EA4335",
+    "desc": "图表序列 4 — Crimson"
+  },
+  {
+    "name": "chart.5",
+    "hex": "#FBBC05",
+    "desc": "图表序列 5 — Amber"
+  },
+  {
+    "name": "chart.6",
+    "hex": "#7C3AED",
+    "desc": "图表序列 6 — Violet"
   }
 ];
 
@@ -370,6 +502,11 @@ export const MOTIONS: MotionToken[] = [
     "name": "slow",
     "value": "320ms",
     "cssVar": "--motion-duration-slow"
+  },
+  {
+    "name": "exit",
+    "value": "150ms",
+    "cssVar": "--motion-duration-exit"
   }
 ];
 
@@ -463,5 +600,94 @@ export const FONT_WEIGHTS: FontWeightToken[] = [
     "name": "bold",
     "value": 700,
     "cssVar": "--font-weight-bold"
+  }
+];
+
+export const LAYOUT: LayoutToken[] = [
+  {
+    "name": "sidebar-width",
+    "value": "240px",
+    "cssVar": "--layout-sidebar-width"
+  },
+  {
+    "name": "sidebar-collapsed-width",
+    "value": "64px",
+    "cssVar": "--layout-sidebar-collapsed-width"
+  },
+  {
+    "name": "header-height",
+    "value": "56px",
+    "cssVar": "--layout-header-height"
+  },
+  {
+    "name": "header-height-mobile",
+    "value": "48px",
+    "cssVar": "--layout-header-height-mobile"
+  },
+  {
+    "name": "container-max",
+    "value": "1280px",
+    "cssVar": "--layout-container-max"
+  },
+  {
+    "name": "content-max",
+    "value": "768px",
+    "cssVar": "--layout-content-max"
+  },
+  {
+    "name": "drawer-width",
+    "value": "380px",
+    "cssVar": "--layout-drawer-width"
+  },
+  {
+    "name": "row-height-compact",
+    "value": "36px",
+    "cssVar": "--layout-row-height-compact"
+  },
+  {
+    "name": "row-height",
+    "value": "44px",
+    "cssVar": "--layout-row-height"
+  },
+  {
+    "name": "row-height-comfortable",
+    "value": "52px",
+    "cssVar": "--layout-row-height-comfortable"
+  }
+];
+
+export const SHADOWS_LIGHT: ShadowToken[] = [
+  {
+    "name": "sm",
+    "value": "0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04)",
+    "cssVar": "--shadow-sm"
+  },
+  {
+    "name": "md",
+    "value": "0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05)",
+    "cssVar": "--shadow-md"
+  },
+  {
+    "name": "lg",
+    "value": "0 12px 32px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.06)",
+    "cssVar": "--shadow-lg"
+  }
+];
+
+export const SHADOWS_DARK: ShadowToken[] = [
+  {
+    "name": "sm",
+    "value": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.45)",
+    "cssVar": "--shadow-sm"
+  },
+  {
+    "name": "md",
+    "value": "inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px rgba(0, 0, 0, 0.55)",
+    "cssVar": "--shadow-md"
+  },
+  {
+    "name": "lg",
+    "value": "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 40px rgba(0, 0, 0, 0.70)",
+    "cssVar": "--shadow-lg"
   }
 ];

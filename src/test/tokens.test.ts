@@ -62,6 +62,7 @@ describe("Token validation", () => {
     "motion.json",
     "elevation.json",
     "breakpoint.json",
+    "layout.json",
   ];
 
   it.each(files)("%s has no #TODO values", (file) => {
@@ -186,6 +187,7 @@ describe("CSS variable namespacing", () => {
       "color-", "font-family-", "font-size-", "font-weight-",
       "line-height-", "letter-spacing-", "spacing-", "radius-",
       "motion-duration-", "motion-easing-", "elevation-", "breakpoint-",
+      "layout-", "shadow-",
     ];
     const unnamespaced: string[] = [];
     let match;
@@ -209,5 +211,61 @@ describe("CSS variable namespacing", () => {
     });
     const css2 = fs.readFileSync(CSS_FILE, "utf-8");
     expect(css1).toBe(css2);
+  });
+
+  it("preserves protected dark and light brand source colors", () => {
+    const dark = readJson("color/dark.json").color as Record<string, Record<string, TokenValue>>;
+    expect(dark.brand.primary.$value).toBe("#D4AF37");
+    expect(dark.brand["primary-light"].$value).toBe("#E8D48B");
+    expect(dark.brand["primary-dark"].$value).toBe("#B8941E");
+    expect(dark.background.primary.$value).toBe("#0A0A0A");
+    expect(dark.background.secondary.$value).toBe("#141414");
+    expect(dark.background.tertiary.$value).toBe("#1E1E1E");
+
+    const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
+    expect(light.brand.primary.$value).toBe("#4285F4");
+    expect(light.brand["primary-light"].$value).toBe("#669DF6");
+    expect(light.brand["primary-dark"].$value).toBe("#1A73E8");
+    expect(light.background.primary.$value).toBe("#FFFFFF");
+    expect(light.background.secondary.$value).toBe("#F8F9FA");
+    expect(light.background.tertiary.$value).toBe("#F1F3F4");
+  });
+
+  it("dark theme shadows include 1px top specular inner highlight without backdrop-filter", () => {
+    const elevation = readJson("elevation.json") as {
+      shadow: { dark: Record<string, TokenValue> };
+    };
+    expect(elevation.shadow.dark.sm.$value).toContain("inset 0 1px 0");
+    expect(elevation.shadow.dark.md.$value).toContain("inset 0 1px 0");
+    expect(elevation.shadow.dark.lg.$value).toContain("inset 0 1px 0");
+  });
+
+  it("motion includes exit duration and exit/spring easing curves", () => {
+    const motion = readJson("motion.json") as unknown as {
+      duration: Record<string, TokenValue>;
+      easing: Record<string, { $value: number[] }>;
+    };
+    expect(motion.duration.exit.$value).toBe("150ms");
+    expect(motion.easing.exit.$value).toEqual([0.4, 0, 1, 1]);
+    expect(motion.easing.spring.$value).toEqual([0.22, 1, 0.36, 1]);
+  });
+
+  it("generates aggregated DTCG tokens.json and Tailwind v4 tailwind-theme.css", () => {
+    const bundlePath = path.resolve(TOKENS_DIR, "tokens.json");
+    const tailwindThemePath = path.resolve(__dirname, "../../src/styles/tailwind-theme.css");
+    expect(fs.existsSync(bundlePath)).toBe(true);
+    expect(fs.existsSync(tailwindThemePath)).toBe(true);
+
+    const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf-8"));
+    expect(bundle.$version).toBe("0.5.0");
+    expect(bundle.layout).toBeDefined();
+    expect(bundle.shadow).toBeDefined();
+
+    const tailwindTheme = fs.readFileSync(tailwindThemePath, "utf-8");
+    expect(tailwindTheme).toContain("@theme inline");
+    expect(tailwindTheme).toContain("--color-hawk-brand-primary");
+    expect(tailwindTheme).toContain("--shadow-hawk-sm");
+    expect(tailwindTheme).toContain("--spacing-sidebar");
+    expect(tailwindTheme).toContain("--ease-hawk-spring");
   });
 });

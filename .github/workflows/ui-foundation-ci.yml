@@ -20,6 +20,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm tokens:check
       - run: pnpm tokens:build
+      - name: Verify generated token artifacts have zero drift
+        run: |
+          git diff --exit-code -- \
+            tokens/tokens.json \
+            src/styles/generated-tokens.css \
+            src/styles/tailwind-theme.css \
+            src/lib/generated-token-data.ts
       - run: pnpm brand:sync
       - run: pnpm lint
       - run: pnpm test
