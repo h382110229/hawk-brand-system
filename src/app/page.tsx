@@ -16,6 +16,9 @@ import {
   FONT_SIZES,
   FONT_FAMILIES,
   FONT_WEIGHTS,
+  SHADOWS_LIGHT,
+  SHADOWS_DARK,
+  LAYOUT,
 } from "@/lib/generated-token-data";
 
 function SectionHeader({ id, title, subtitle }: { id: string; title: string; subtitle: string }) {
@@ -36,6 +39,7 @@ function SectionHeader({ id, title, subtitle }: { id: string; title: string; sub
 export default function Home() {
   const { resolved } = useTheme();
   const colors = resolved === "dark" ? COLORS_DARK : COLORS_LIGHT;
+  const shadows = resolved === "dark" ? SHADOWS_DARK : SHADOWS_LIGHT;
 
   return (
     <div className="min-h-screen">
@@ -619,6 +623,133 @@ export default function Home() {
                   </p>
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* v0.5.0 Showcase */}
+        <section id="v050-showcase" className="pt-16">
+          <SectionHeader
+            id="v050-showcase-heading"
+            title="v0.5.0 Engineering Showcase"
+            subtitle="60fps Mouse FX, anti-glare surfaces, dark specular shadows, chart palette, and layout scale"
+          />
+
+          {/* 1. Interactive Mouse FX Playground */}
+          <div className="mb-12">
+            <h3 className="mb-6 text-[var(--font-size-2xl)]">
+              Interactive Mouse FX Playground
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {(
+                [
+                  { fx: "glow", label: "fx-glow", desc: "Radial spotlight fill" },
+                  { fx: "glow-border", label: "fx-glow-border", desc: "1px spotlight border" },
+                  { fx: "grid", label: "fx-grid", desc: "Masked micro-grid" },
+                  { fx: "crosshair", label: "fx-crosshair", desc: "GPU-composited axes" },
+                ] as const
+              ).map((item) => (
+                <Card
+                  key={item.fx}
+                  surface="elevated"
+                  fx={item.fx}
+                  padding="md"
+                  header={
+                    <h4 className="font-[var(--font-family-code)] text-[var(--font-size-base)] font-[var(--font-weight-semibold)] text-[var(--color-text-primary)]">
+                      {item.label}
+                    </h4>
+                  }
+                >
+                  <p className="text-[var(--color-text-secondary)] text-[var(--font-size-sm)]">
+                    {item.desc}
+                  </p>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Surface & Dark Specular Shadow Comparison */}
+          <div className="mb-12">
+            <h3 className="mb-6 text-[var(--font-size-2xl)]">
+              Surface &amp; Specular Shadow Comparison
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {shadows.map((s, idx) => (
+                <Card
+                  key={s.name}
+                  variant="outlined"
+                  surface={idx === 2 ? "overlay" : "elevated"}
+                  padding="md"
+                  style={{ boxShadow: `var(${s.cssVar})` }}
+                  header={
+                    <h4 className="font-[var(--font-family-code)] text-[var(--font-size-base)] font-[var(--font-weight-semibold)] text-[var(--color-text-primary)]">
+                      shadow-{s.name}
+                    </h4>
+                  }
+                >
+                  <p className="text-[var(--color-text-secondary)] text-[var(--font-size-sm)] mb-2">
+                    {idx === 2 ? "surface-overlay" : "surface-elevated"}
+                  </p>
+                  <p className="font-[var(--font-family-code)] text-[var(--font-size-xs)] text-[var(--color-text-disabled)] break-all">
+                    {s.value}
+                  </p>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Chart Palette Preview */}
+          <div className="mb-12">
+            <h3 className="mb-6 text-[var(--font-size-2xl)]">
+              Chart Palette
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <div
+                  key={n}
+                  className="rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-3"
+                >
+                  <div
+                    className="h-8 w-full rounded-[var(--radius-sm)] mb-2"
+                    style={{ backgroundColor: `var(--color-chart-${n})` }}
+                  />
+                  <span className="font-[var(--font-family-code)] text-[var(--font-size-xs)] text-[var(--color-text-secondary)]">
+                    chart-{n}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4. Layout & Density Scale */}
+          <div className="mb-12">
+            <h3 className="mb-6 text-[var(--font-size-2xl)]">
+              Layout &amp; Density Scale
+            </h3>
+            <div className="space-y-3">
+              {LAYOUT.map((item) => {
+                const numericPx = parseInt(item.value, 10) || 0;
+                const widthPct = Math.min(100, Math.max(4, Math.round((numericPx / 1280) * 100)));
+                return (
+                  <div
+                    key={item.name}
+                    className="flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-4 py-2"
+                  >
+                    <span className="w-56 shrink-0 font-[var(--font-family-code)] text-[var(--font-size-xs)] text-[var(--color-text-primary)]">
+                      {item.name}
+                    </span>
+                    <div className="flex-1 h-2 rounded-[var(--radius-full)] bg-[var(--color-background-tertiary)] overflow-hidden">
+                      <div
+                        className="h-full rounded-[var(--radius-full)] bg-[var(--color-brand-primary)]"
+                        style={{ width: `${widthPct}%` }}
+                      />
+                    </div>
+                    <span className="w-16 text-right font-[var(--font-family-code)] text-[var(--font-size-xs)] text-[var(--color-text-secondary)]">
+                      {item.value}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

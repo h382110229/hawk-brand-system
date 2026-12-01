@@ -1,0 +1,146 @@
+/* HAWK 60fps Mouse FX — Restrained pointer-tracked utilities */
+/* Pure gradient/mask compositing. Strictly gated to fine-pointer desktop devices and non-reduced motion. */
+
+.fx-glow,
+.fx-glow-border,
+.fx-grid,
+.fx-crosshair {
+  position: relative;
+  --pointer-x: -9999px;
+  --pointer-y: -9999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast, 120ms) var(--motion-easing-out, ease-out);
+    background: radial-gradient(
+      320px circle at var(--pointer-x) var(--pointer-y),
+      color-mix(in srgb, var(--color-brand-primary) 12%, transparent),
+      transparent 70%
+    );
+  }
+
+  .fx-glow[data-pointer-active="true"]::before {
+    opacity: 1;
+  }
+
+  .fx-glow-border::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast, 120ms) var(--motion-easing-out, ease-out);
+    background: radial-gradient(
+      280px circle at var(--pointer-x) var(--pointer-y),
+      color-mix(in srgb, var(--color-brand-primary) 65%, transparent),
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .fx-glow-border[data-pointer-active="true"]::after {
+    opacity: 1;
+  }
+
+  .fx-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast, 120ms) var(--motion-easing-out, ease-out);
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-brand-primary) 12%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-brand-primary) 12%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(
+      240px circle at var(--pointer-x) var(--pointer-y),
+      #000 0%,
+      transparent 80%
+    );
+    mask-image: radial-gradient(
+      240px circle at var(--pointer-x) var(--pointer-y),
+      #000 0%,
+      transparent 80%
+    );
+  }
+
+  .fx-grid[data-pointer-active="true"]::before {
+    opacity: 1;
+  }
+
+  .fx-crosshair::before,
+  .fx-crosshair::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast, 120ms) var(--motion-easing-out, ease-out);
+  }
+
+  .fx-crosshair::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: translateY(var(--pointer-y));
+    will-change: transform;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--color-brand-primary) 28%, transparent) 50%,
+      transparent
+    );
+  }
+
+  .fx-crosshair::after {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    transform: translateX(var(--pointer-x));
+    will-change: transform;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--color-brand-primary) 28%, transparent) 50%,
+      transparent
+    );
+  }
+
+  .fx-crosshair[data-pointer-active="true"]::before,
+  .fx-crosshair[data-pointer-active="true"]::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-glow::before,
+  .fx-glow-border::after,
+  .fx-grid::before,
+  .fx-crosshair::before,
+  .fx-crosshair::after {
+    display: none !important;
+    opacity: 0 !important;
+  }
+}

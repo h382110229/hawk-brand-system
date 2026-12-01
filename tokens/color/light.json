@@ -52,11 +52,33 @@
         "$description": "悬浮 / 弹窗背景"
       }
     },
+    "surface": {
+      "elevated": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "微抬升面板背景"
+      },
+      "overlay": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "抽屉 / 弹出层背景"
+      },
+      "input": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "输入框背景"
+      }
+    },
     "text": {
       "primary": {
         "$value": "#202124",
         "$type": "color",
         "$description": "主文字"
+      },
+      "reading": {
+        "$value": "#33373B",
+        "$type": "color",
+        "$description": "长文阅读正文 — 柔和高可读对比度"
       },
       "secondary": {
         "$value": "#5F6368",
@@ -85,6 +107,16 @@
         "$type": "color",
         "$description": "默认边框"
       },
+      "subtle": {
+        "$value": "#EAECEF",
+        "$type": "color",
+        "$description": "极细分割线与低对比度边框"
+      },
+      "input": {
+        "$value": "#CFD4DA",
+        "$type": "color",
+        "$description": "表单输入控件边框"
+      },
       "focus": {
         "$value": "#4285F4",
         "$type": "color",
@@ -111,6 +143,38 @@
         "$value": "#4285F4",
         "$type": "color",
         "$description": "信息状态"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "#4285F4",
+        "$type": "color",
+        "$description": "图表序列 1 — Hawk Blue"
+      },
+      "2": {
+        "$value": "#34A853",
+        "$type": "color",
+        "$description": "图表序列 2 — Emerald"
+      },
+      "3": {
+        "$value": "#D4AF37",
+        "$type": "color",
+        "$description": "图表序列 3 — Hawk Gold"
+      },
+      "4": {
+        "$value": "#EA4335",
+        "$type": "color",
+        "$description": "图表序列 4 — Crimson"
+      },
+      "5": {
+        "$value": "#FBBC05",
+        "$type": "color",
+        "$description": "图表序列 5 — Amber"
+      },
+      "6": {
+        "$value": "#7C3AED",
+        "$type": "color",
+        "$description": "图表序列 6 — Violet"
       }
     }
   }

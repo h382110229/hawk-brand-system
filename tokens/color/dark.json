@@ -37,11 +37,33 @@
         "$description": "悬浮 / 弹窗背景"
       }
     },
+    "surface": {
+      "elevated": {
+        "$value": "#181818",
+        "$type": "color",
+        "$description": "微抬升面板背景 — 防眩光层次"
+      },
+      "overlay": {
+        "$value": "#222222",
+        "$type": "color",
+        "$description": "抽屉 / 弹出层背景"
+      },
+      "input": {
+        "$value": "#111111",
+        "$type": "color",
+        "$description": "输入框内嵌背景"
+      }
+    },
     "text": {
       "primary": {
         "$value": "#EAEAEA",
         "$type": "color",
         "$description": "主文字"
+      },
+      "reading": {
+        "$value": "#D6D6D6",
+        "$type": "color",
+        "$description": "长文阅读正文 — 柔和高可读对比度"
       },
       "secondary": {
         "$value": "#A0A0A0",
@@ -70,6 +92,16 @@
         "$type": "color",
         "$description": "默认边框"
       },
+      "subtle": {
+        "$value": "#1F1F1F",
+        "$type": "color",
+        "$description": "极细分割线与低对比度边框"
+      },
+      "input": {
+        "$value": "#2E2E2E",
+        "$type": "color",
+        "$description": "表单输入控件边框"
+      },
       "focus": {
         "$value": "#D4AF37",
         "$type": "color",
@@ -96,6 +128,38 @@
         "$value": "#4285F4",
         "$type": "color",
         "$description": "信息状态"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "#D4AF37",
+        "$type": "color",
+        "$description": "图表序列 1 — Hawk Gold"
+      },
+      "2": {
+        "$value": "#34A853",
+        "$type": "color",
+        "$description": "图表序列 2 — Emerald"
+      },
+      "3": {
+        "$value": "#4285F4",
+        "$type": "color",
+        "$description": "图表序列 3 — Cobalt"
+      },
+      "4": {
+        "$value": "#FBBC05",
+        "$type": "color",
+        "$description": "图表序列 4 — Amber"
+      },
+      "5": {
+        "$value": "#EA4335",
+        "$type": "color",
+        "$description": "图表序列 5 — Crimson"
+      },
+      "6": {
+        "$value": "#A78BFA",
+        "$type": "color",
+        "$description": "图表序列 6 — Violet"
       }
     }
   }

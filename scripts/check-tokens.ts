@@ -100,7 +100,10 @@ function checkTokens(): CheckResult {
     "motion.json",
     "elevation.json",
     "breakpoint.json",
+    "layout.json",
   ];
+
+  const loadedFiles: Record<string, any> = {};
 
   for (const file of requiredFiles) {
     const filePath = path.join(tokensDir, file);
@@ -110,6 +113,7 @@ function checkTokens(): CheckResult {
     }
 
     const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    loadedFiles[file] = data;
 
     // Check for #TODO
     errors.push(...findTodoValues(data, file));
@@ -122,6 +126,72 @@ function checkTokens(): CheckResult {
 
     // Check duplicates
     errors.push(...findDuplicateNames(data, new Set(), file));
+  }
+
+  // Immutable guardrails for protected brand source colors
+  const protectedDarkColors: Record<string, string> = {
+    "brand.primary": "#D4AF37",
+    "brand.primary-light": "#E8D48B",
+    "brand.primary-dark": "#B8941E",
+    "background.primary": "#0A0A0A",
+    "background.secondary": "#141414",
+    "background.tertiary": "#1E1E1E",
+  };
+
+  const protectedLightColors: Record<string, string> = {
+    "brand.primary": "#4285F4",
+    "brand.primary-light": "#669DF6",
+    "brand.primary-dark": "#1A73E8",
+    "background.primary": "#FFFFFF",
+    "background.secondary": "#F8F9FA",
+    "background.tertiary": "#F1F3F4",
+  };
+
+  function getNestedValue(obj: any, dotPath: string): unknown {
+    return dotPath.split(".").reduce((acc, part) => (acc && typeof acc === "object" ? acc[part] : undefined), obj)?.$value;
+  }
+
+  if (loadedFiles["color/dark.json"]?.color) {
+    for (const [tokenPath, expected] of Object.entries(protectedDarkColors)) {
+      const actual = getNestedValue(loadedFiles["color/dark.json"].color, tokenPath);
+      if (String(actual).toUpperCase() !== expected.toUpperCase()) {
+        errors.push(`Protected dark brand color tampered at color.${tokenPath}: expected ${expected}, got ${String(actual)}`);
+      }
+    }
+  }
+
+  if (loadedFiles["color/light.json"]?.color) {
+    for (const [tokenPath, expected] of Object.entries(protectedLightColors)) {
+      const actual = getNestedValue(loadedFiles["color/light.json"].color, tokenPath);
+      if (String(actual).toUpperCase() !== expected.toUpperCase()) {
+        errors.push(`Protected light brand color tampered at color.${tokenPath}: expected ${expected}, got ${String(actual)}`);
+      }
+    }
+  }
+
+  // Immutable guardrails for protected round6-selected 4-letter HAWK logo assets
+  const logoBase = path.resolve(__dirname, "../assets/logo-candidates/round6-selected");
+  const logoChecks: Array<{ mode: "dark" | "light"; variant: string; requiredColors: string[] }> = [
+    { mode: "dark", variant: "full.svg", requiredColors: ["#D4AF37", "#0A0A0A"] },
+    { mode: "dark", variant: "mark.svg", requiredColors: ["#D4AF37", "#0A0A0A"] },
+    { mode: "dark", variant: "icon.svg", requiredColors: ["#D4AF37", "#0A0A0A"] },
+    { mode: "light", variant: "full.svg", requiredColors: ["#4285F4", "#FFFFFF"] },
+    { mode: "light", variant: "mark.svg", requiredColors: ["#4285F4", "#FFFFFF"] },
+    { mode: "light", variant: "icon.svg", requiredColors: ["#4285F4", "#FFFFFF"] },
+  ];
+
+  for (const check of logoChecks) {
+    const svgPath = path.join(logoBase, check.mode, check.variant);
+    if (!fs.existsSync(svgPath)) {
+      errors.push(`Missing protected logo asset: assets/logo-candidates/round6-selected/${check.mode}/${check.variant}`);
+      continue;
+    }
+    const content = fs.readFileSync(svgPath, "utf-8").toUpperCase();
+    for (const hex of check.requiredColors) {
+      if (!content.includes(hex.toUpperCase())) {
+        errors.push(`Protected logo asset ${check.mode}/${check.variant} missing expected brand color ${hex}`);
+      }
+    }
   }
 
   return { pass: errors.length === 0, errors };

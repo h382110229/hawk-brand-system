@@ -1,0 +1,56 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "HAWK Design System — Layout & Density Tokens",
+  "layout": {
+    "sidebar-width": {
+      "$value": "240px",
+      "$type": "dimension",
+      "$description": "桌面端展开侧边栏宽度"
+    },
+    "sidebar-collapsed-width": {
+      "$value": "64px",
+      "$type": "dimension",
+      "$description": "桌面端折叠侧边栏宽度"
+    },
+    "header-height": {
+      "$value": "56px",
+      "$type": "dimension",
+      "$description": "桌面端顶栏高度"
+    },
+    "header-height-mobile": {
+      "$value": "48px",
+      "$type": "dimension",
+      "$description": "移动端顶栏高度"
+    },
+    "container-max": {
+      "$value": "1280px",
+      "$type": "dimension",
+      "$description": "全局最大容器宽度"
+    },
+    "content-max": {
+      "$value": "768px",
+      "$type": "dimension",
+      "$description": "长文阅读内容区最大宽度"
+    },
+    "drawer-width": {
+      "$value": "380px",
+      "$type": "dimension",
+      "$description": "侧滑抽屉 / 检查器宽度"
+    },
+    "row-height-compact": {
+      "$value": "36px",
+      "$type": "dimension",
+      "$description": "紧凑密度行高"
+    },
+    "row-height": {
+      "$value": "44px",
+      "$type": "dimension",
+      "$description": "标准交互行高（符合触控最小舒适高度）"
+    },
+    "row-height-comfortable": {
+      "$value": "52px",
+      "$type": "dimension",
+      "$description": "宽松密度行高"
+    }
+  }
+}

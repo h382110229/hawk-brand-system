@@ -21,6 +21,11 @@
       "$value": "320ms",
       "$type": "duration",
       "$description": ""
+    },
+    "exit": {
+      "$value": "150ms",
+      "$type": "duration",
+      "$description": "退场动效时长 — 快于入场以保持利落感"
     }
   },
   "easing": {
@@ -63,6 +68,26 @@
       ],
       "$type": "cubicBezier",
       "$description": ""
+    },
+    "exit": {
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "退场加速曲线"
+    },
+    "spring": {
+      "$value": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "$type": "cubicBezier",
+      "$description": "轻量弹性减速曲线"
     }
   }
 }
