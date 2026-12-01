@@ -226,9 +226,9 @@ async function run(): Promise<void> {
           getComputedStyle(document.body).backgroundColor
         );
 
-        // Parse bg color
+        // Parse bg color — light mode uses the Warm Paper Canvas (#FAFAF8)
         const expectedBg =
-          theme === "dark" ? "rgb(10, 10, 10)" : "rgb(255, 255, 255)";
+          theme === "dark" ? "rgb(10, 10, 10)" : "rgb(250, 250, 248)";
 
         // 4. Check Tailwind layout styles are applied
         const tailwindApplied = await page.evaluate(() => {

@@ -1,4 +1,4 @@
-# HAWK Brand System (`v0.5.0`)
+# HAWK Brand System (`v0.7.0`)
 
 个人技术品牌的视觉设计系统 — Design Token 单一事实源、受保护品牌资产、60fps Mouse FX、组件原语与跨端工程规范。
 
@@ -7,9 +7,24 @@
 **轻奢 · 现代 · 智能**
 
 品牌名 **HAWK**，以四字母几何交织为核心视觉元素，双色彩模式并存：
-- **Dark Mode**：`#D4AF37`（Hawk Gold） / `#0A0A0A`（Obsidian）
-- **Light Mode**：`#4285F4`（Hawk Blue） / `#FFFFFF`（Pure White）
+- **Dark Mode**：`#D4AF37`（Hawk Gold） / `#0A0A0A`（Obsidian）—— 保持不变
+- **Light Mode (Scheme A)**：`#9A6B1F`（Deep Bronze Gold） / `#FAFAF8`（Warm Paper Canvas）
+- **统一 Logo 徽章**：两种模式均使用 `#141414` 黑底 + `#D4AF37` 金线四字母交织标识，深浅模式切换保留 100% 品牌连续性
 - **受保护 Logo 资产**：`assets/logo-candidates/round6-selected/{dark,light}/{full,mark,icon}.svg` 及 `public/brand/` 不可变更，`pnpm tokens:check` 内置不可变校验守卫。
+
+### Light Mode 配色（Warm Paper + Deep Bronze Gold）
+
+| Token | 值 | 用途 |
+| --- | --- | --- |
+| `color.brand.primary` | `#9A6B1F` | 主品牌色 / 按钮 / 链接（白字对比度 4.67:1，WCAG AA） |
+| `color.background.primary` | `#FAFAF8` | Warm Paper Canvas 主背景 |
+| `color.background.secondary` | `#F3F2EE` | Warm Soft Card 卡片背景 |
+| `color.background.tertiary` | `#EAE8E1` | Warm Control 控件 / Pill 表面 |
+| `color.text.primary` | `#1A1D1E` | 主文字 |
+| `color.text.on-primary` | `#FFFFFF` | 深古铜金主按钮上的高对比度白字 |
+| `color.border.focus` | `#9A6B1F` | 聚焦边框 |
+
+完整色板（含 semantic / chart / surface / border）以 `tokens/color/light.json` 为唯一事实源。
 
 ## 目录结构
 

@@ -187,7 +187,10 @@ export default function Home() {
                   className="h-20"
                   style={{
                     background: c.hex,
-                    border: c.hex === "#FFFFFF" || c.hex === "#0A0A0A"
+                    border:
+                      c.hex === "#FFFFFF" ||
+                      c.hex === "#FAFAF8" ||
+                      c.hex === "#0A0A0A"
                       ? "1px solid var(--color-border-default)"
                       : "none",
                   }}

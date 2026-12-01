@@ -139,12 +139,12 @@ function checkTokens(): CheckResult {
   };
 
   const protectedLightColors: Record<string, string> = {
-    "brand.primary": "#4285F4",
-    "brand.primary-light": "#669DF6",
-    "brand.primary-dark": "#1A73E8",
-    "background.primary": "#FFFFFF",
-    "background.secondary": "#F8F9FA",
-    "background.tertiary": "#F1F3F4",
+    "brand.primary": "#9A6B1F",
+    "brand.primary-light": "#B6822B",
+    "brand.primary-dark": "#7A5316",
+    "background.primary": "#FAFAF8",
+    "background.secondary": "#F3F2EE",
+    "background.tertiary": "#EAE8E1",
   };
 
   function getNestedValue(obj: any, dotPath: string): unknown {
@@ -175,9 +175,9 @@ function checkTokens(): CheckResult {
     { mode: "dark", variant: "full.svg", requiredColors: ["#D4AF37", "#0A0A0A"] },
     { mode: "dark", variant: "mark.svg", requiredColors: ["#D4AF37", "#0A0A0A"] },
     { mode: "dark", variant: "icon.svg", requiredColors: ["#D4AF37", "#0A0A0A"] },
-    { mode: "light", variant: "full.svg", requiredColors: ["#4285F4", "#FFFFFF"] },
-    { mode: "light", variant: "mark.svg", requiredColors: ["#4285F4", "#FFFFFF"] },
-    { mode: "light", variant: "icon.svg", requiredColors: ["#4285F4", "#FFFFFF"] },
+    { mode: "light", variant: "full.svg", requiredColors: ["#D4AF37", "#141414"] },
+    { mode: "light", variant: "mark.svg", requiredColors: ["#D4AF37"] },
+    { mode: "light", variant: "icon.svg", requiredColors: ["#D4AF37", "#141414"] },
   ];
 
   for (const check of logoChecks) {

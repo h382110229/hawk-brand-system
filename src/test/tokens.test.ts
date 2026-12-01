@@ -223,12 +223,12 @@ describe("CSS variable namespacing", () => {
     expect(dark.background.tertiary.$value).toBe("#1E1E1E");
 
     const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
-    expect(light.brand.primary.$value).toBe("#4285F4");
-    expect(light.brand["primary-light"].$value).toBe("#669DF6");
-    expect(light.brand["primary-dark"].$value).toBe("#1A73E8");
-    expect(light.background.primary.$value).toBe("#FFFFFF");
-    expect(light.background.secondary.$value).toBe("#F8F9FA");
-    expect(light.background.tertiary.$value).toBe("#F1F3F4");
+    expect(light.brand.primary.$value).toBe("#9A6B1F");
+    expect(light.brand["primary-light"].$value).toBe("#B6822B");
+    expect(light.brand["primary-dark"].$value).toBe("#7A5316");
+    expect(light.background.primary.$value).toBe("#FAFAF8");
+    expect(light.background.secondary.$value).toBe("#F3F2EE");
+    expect(light.background.tertiary.$value).toBe("#EAE8E1");
   });
 
   it("dark theme shadows include 1px top specular inner highlight without backdrop-filter", () => {
@@ -257,7 +257,12 @@ describe("CSS variable namespacing", () => {
     expect(fs.existsSync(tailwindThemePath)).toBe(true);
 
     const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf-8"));
-    expect(bundle.$version).toBe("0.6.0");
+    expect(bundle.$version).toBe("0.7.0");
+    expect(bundle.$metadata.version).toBe("0.7.0");
+    expect(bundle.$metadata.protectedBrandColors.light).toEqual({
+      primary: "#9A6B1F",
+      background: "#FAFAF8",
+    });
     expect(bundle.layout).toBeDefined();
     expect(bundle.shadow).toBeDefined();
 

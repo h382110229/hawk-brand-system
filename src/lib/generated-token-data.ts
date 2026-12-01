@@ -213,17 +213,17 @@ export const COLORS_DARK: ColorToken[] = [
 export const COLORS_LIGHT: ColorToken[] = [
   {
     "name": "brand.primary",
-    "hex": "#4285F4",
-    "desc": "Hawk Blue — 主品牌色、Logo、链接、按钮"
+    "hex": "#9A6B1F",
+    "desc": "Deep Bronze Gold — 主品牌色、Logo、链接、按钮（AA on Warm Paper）"
   },
   {
     "name": "brand.primary-light",
-    "hex": "#669DF6",
+    "hex": "#B6822B",
     "desc": "Hover 状态"
   },
   {
     "name": "brand.primary-dark",
-    "hex": "#1A73E8",
+    "hex": "#7A5316",
     "desc": "按下状态"
   },
   {
@@ -243,18 +243,18 @@ export const COLORS_LIGHT: ColorToken[] = [
   },
   {
     "name": "background.primary",
-    "hex": "#FFFFFF",
-    "desc": "主背景"
+    "hex": "#FAFAF8",
+    "desc": "Warm Paper Canvas — 主背景"
   },
   {
     "name": "background.secondary",
-    "hex": "#F8F9FA",
-    "desc": "卡片背景"
+    "hex": "#F3F2EE",
+    "desc": "Warm Soft Card — 卡片背景"
   },
   {
     "name": "background.tertiary",
-    "hex": "#F1F3F4",
-    "desc": "悬浮 / 弹窗背景"
+    "hex": "#EAE8E1",
+    "desc": "Warm Control — 悬浮 / 弹窗背景"
   },
   {
     "name": "surface.elevated",
@@ -273,102 +273,102 @@ export const COLORS_LIGHT: ColorToken[] = [
   },
   {
     "name": "text.primary",
-    "hex": "#202124",
+    "hex": "#1A1D1E",
     "desc": "主文字"
   },
   {
     "name": "text.reading",
-    "hex": "#33373B",
+    "hex": "#2E3436",
     "desc": "长文阅读正文 — 柔和高可读对比度"
   },
   {
     "name": "text.secondary",
-    "hex": "#5F6368",
+    "hex": "#5C6366",
     "desc": "次要文字"
   },
   {
     "name": "text.disabled",
-    "hex": "#9AA0A6",
+    "hex": "#959C9F",
     "desc": "禁用状态文字"
   },
   {
     "name": "text.on-primary",
-    "hex": "#202124",
-    "desc": "Primary 按钮文字 — 深色在蓝底上"
+    "hex": "#FFFFFF",
+    "desc": "Primary 按钮文字 — 高对比度白字搭配深古铜金按钮"
   },
   {
     "name": "text.error",
-    "hex": "#C62828",
-    "desc": "Error text — accessible contrast on primary background"
+    "hex": "#BE1D45",
+    "desc": "Error text — accessible contrast on warm paper background"
   },
   {
     "name": "border.default",
-    "hex": "#DADCE0",
+    "hex": "#E2DFD7",
     "desc": "默认边框"
   },
   {
     "name": "border.subtle",
-    "hex": "#EAECEF",
+    "hex": "#ECEAE3",
     "desc": "极细分割线与低对比度边框"
   },
   {
     "name": "border.input",
-    "hex": "#CFD4DA",
+    "hex": "#D6D2C8",
     "desc": "表单输入控件边框"
   },
   {
     "name": "border.focus",
-    "hex": "#4285F4",
+    "hex": "#9A6B1F",
     "desc": "聚焦状态边框"
   },
   {
     "name": "semantic.success",
-    "hex": "#34A853",
+    "hex": "#1F7A4D",
     "desc": "成功状态"
   },
   {
     "name": "semantic.warning",
-    "hex": "#FBBC05",
+    "hex": "#B45309",
     "desc": "警告状态"
   },
   {
     "name": "semantic.error",
-    "hex": "#EA4335",
+    "hex": "#BE1D45",
     "desc": "错误状态"
   },
   {
     "name": "semantic.info",
-    "hex": "#4285F4",
+    "hex": "#2563EB",
     "desc": "信息状态"
   },
   {
     "name": "chart.1",
-    "hex": "#4285F4",
-    "desc": "图表序列 1 — Hawk Blue"
+    "hex": "#9A6B1F",
+    "desc": "图表序列 1 — Deep Bronze Gold"
   },
   {
     "name": "chart.2",
-    "hex": "#34A853",
+    "hex": "#1F7A4D",
     "desc": "图表序列 2 — Emerald"
   },
   {
     "name": "chart.3",
-    "hex": "#D4AF37",
-    "desc": "图表序列 3 — Hawk Gold"
+    "hex": "#2563EB",
+    "desc": "图表序列 3 — Info Blue"
   },
   {
     "name": "chart.4",
-    "hex": "#EA4335",
-    "desc": "图表序列 4 — Crimson"
+    "hex": "#D4AF37",
+    "desc": "图表序列 4 — Hawk Gold"
   },
   {
     "name": "chart.5",
-    "hex": "#FBBC05",
-    "desc": "图表序列 5 — Amber"
+    "hex": "#BE1D45",
+    "desc": "图表序列 5 — Crimson"
   },
   {
     "name": "chart.6",
-    "hex": "#7C3AED",
+    "hex": "#6D28D9",
     "desc": "图表序列 6 — Violet"
   }
 ];
