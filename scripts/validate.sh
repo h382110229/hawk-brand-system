@@ -33,10 +33,13 @@ pnpm brand:sync
 echo "🧹 [5/7] Running ESLint..."
 pnpm lint
 
-echo "🧪 [6/7] Running Vitest unit tests..."
+echo "🧪 [6/8] Running Vitest unit tests..."
 pnpm test
 
-echo "🏗️  [7/7] Running Next.js production build..."
+echo "📦 [7/8] Building standalone library (dist/)..."
+pnpm build:lib
+
+echo "🏗️  [8/8] Running Next.js production build..."
 pnpm build
 
 echo "✅ All HAWK Design System validation gates passed!"

@@ -37,11 +37,42 @@
   }
 }
 
+/* Skeleton shimmer animation */
+@keyframes hawk-skeleton-shimmer {
+  0% {
+    background-position: -468px center;
+  }
+  100% {
+    background-position: 468px center;
+  }
+}
+
 /* Reduced motion — disable non-essential animations */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Skeleton shimmer — applies to skeleton rect/text variants */
+.animate-shimmer {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-background-tertiary),
+    var(--color-background-tertiary) 20px,
+    var(--color-surface-elevated) 20px,
+    var(--color-surface-elevated) 24px
+  );
+  animation: hawk-skeleton-shimmer 2s var(--motion-easing-default) infinite;
+}
+
+/* Skeleton shimmer — reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer {
+    animation: none !important;
+    background-image: none !important;
+    background: var(--color-background-tertiary);
   }
 }

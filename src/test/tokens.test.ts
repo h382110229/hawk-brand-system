@@ -257,7 +257,7 @@ describe("CSS variable namespacing", () => {
     expect(fs.existsSync(tailwindThemePath)).toBe(true);
 
     const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf-8"));
-    expect(bundle.$version).toBe("0.5.0");
+    expect(bundle.$version).toBe("0.6.0");
     expect(bundle.layout).toBeDefined();
     expect(bundle.shadow).toBeDefined();
 

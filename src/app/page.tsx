@@ -1,11 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { HawkLogo } from "@/components/HawkLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 import { Card } from "@/components/Card";
 import { useTheme } from "@/components/ThemeProvider";
+import {
+  Badge,
+  Skeleton,
+  Drawer,
+  CommandPalette,
+  DiffCard,
+  Toast,
+  type DiffStatus,
+} from "@/components";
 import {
   COLORS_DARK,
   COLORS_LIGHT,
@@ -40,6 +50,12 @@ export default function Home() {
   const { resolved } = useTheme();
   const colors = resolved === "dark" ? COLORS_DARK : COLORS_LIGHT;
   const shadows = resolved === "dark" ? SHADOWS_DARK : SHADOWS_LIGHT;
+
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [diffStatus, setDiffStatus] = useState<DiffStatus>("pending");
+  const [toastOpen, setToastOpen] = useState(true);
+  const [toastProgress, setToastProgress] = useState(68);
 
   return (
     <div className="min-h-screen">
@@ -752,6 +768,185 @@ export default function Home() {
               })}
             </div>
           </div>
+        </section>
+
+        {/* Phase 2 Showcase (v0.6.0) */}
+        <section id="phase2-showcase" className="pt-16">
+          <SectionHeader
+            id="phase2-showcase-heading"
+            title="Phase 2 High-Order Components"
+            subtitle="v0.6.0 — Badge, Skeleton, adaptive Drawer, CommandPalette, DiffCard, and Toast / AsyncJobPill"
+          />
+
+          {/* Interactive Overlays */}
+          <div className="mb-12">
+            <h3 className="mb-4 text-[var(--font-size-2xl)]">
+              Interactive Overlays
+            </h3>
+            <div className="flex flex-wrap gap-4">
+              <Button
+                variant="primary"
+                onClick={() => setPaletteOpen(true)}
+              >
+                Open Command Palette (Cmd/Ctrl + K)
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => setDrawerOpen(true)}
+              >
+                Open Adaptive Drawer
+              </Button>
+            </div>
+          </div>
+
+          {/* Badges & Skeleton */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+            <Card
+              surface="elevated"
+              header={
+                <h3 className="text-[var(--font-size-lg)] font-[var(--font-weight-semibold)] text-[var(--color-text-primary)]">
+                  Badge Variants
+                </h3>
+              }
+            >
+              <div className="flex flex-wrap gap-3">
+                <Badge variant="default">Default</Badge>
+                <Badge variant="brand" dot>Brand</Badge>
+                <Badge variant="success" dot>Success</Badge>
+                <Badge variant="warning" dot>Warning</Badge>
+                <Badge variant="error" dot>Error</Badge>
+                <Badge variant="info" size="sm">Info SM</Badge>
+              </div>
+            </Card>
+
+            <Card
+              surface="elevated"
+              header={
+                <h3 className="text-[var(--font-size-lg)] font-[var(--font-weight-semibold)] text-[var(--color-text-primary)]">
+                  Skeleton Loading Preview
+                </h3>
+              }
+            >
+              <div className="flex items-start gap-4">
+                <Skeleton variant="circle" width={40} height={40} />
+                <div className="flex-1 space-y-3">
+                  <Skeleton variant="text" lines={3} label="Loading content" />
+                  <Skeleton variant="rect" height={48} />
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          {/* DiffCard */}
+          <div className="mb-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <h3 className="text-[var(--font-size-2xl)]">
+                AI Inline Diff Review
+              </h3>
+              {diffStatus !== "pending" && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setDiffStatus("pending")}
+                >
+                  Reset Diff State
+                </Button>
+              )}
+            </div>
+            <DiffCard
+              title="Enable token-driven surface overlay"
+              filePath="src/components/Drawer.tsx"
+              status={diffStatus}
+              onAccept={() => setDiffStatus("accepted")}
+              onReject={() => setDiffStatus("rejected")}
+              lines={[
+                { type: "context", lineNumber: 42, content: "const panelClasses = cn(" },
+                { type: "removed", lineNumber: 43, content: '  "backdrop-blur-md bg-black/40",' },
+                { type: "added", lineNumber: 43, content: '  "bg-[var(--color-surface-overlay)] shadow-[var(--shadow-lg)]",' },
+                { type: "context", lineNumber: 44, content: ");" },
+              ]}
+            />
+          </div>
+
+          {/* Toast / Async Job Pill */}
+          <div>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <h3 className="text-[var(--font-size-2xl)]">
+                Toast &amp; Async Job Pill
+              </h3>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setToastOpen((prev) => !prev)}
+              >
+                {toastOpen ? "Hide Toast" : "Show Toast"}
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() =>
+                  setToastProgress((prev) => (prev >= 100 ? 25 : prev + 25))
+                }
+              >
+                Advance Progress ({toastProgress}%)
+              </Button>
+            </div>
+            <Toast
+              open={toastOpen}
+              title="Building HAWK Library Bundle"
+              description="Generating ESM, CJS, and TypeScript declarations..."
+              status={toastProgress >= 100 ? "success" : "running"}
+              progress={toastProgress}
+              onDismiss={() => setToastOpen(false)}
+            />
+          </div>
+
+          <CommandPalette
+            open={paletteOpen}
+            onOpenChange={setPaletteOpen}
+            items={[
+              {
+                id: "open-drawer",
+                group: "Overlay",
+                label: "Open Adaptive Drawer",
+                shortcut: "D",
+                keywords: ["sheet", "panel"],
+                onSelect: () => setDrawerOpen(true),
+              },
+              {
+                id: "accept-diff",
+                group: "Review",
+                label: "Accept Sample Diff",
+                keywords: ["diff", "approve"],
+                onSelect: () => setDiffStatus("accepted"),
+              },
+              {
+                id: "show-toast",
+                group: "Status",
+                label: "Show Async Job Toast",
+                keywords: ["notification", "progress"],
+                onSelect: () => setToastOpen(true),
+              },
+            ]}
+          />
+
+          <Drawer
+            open={drawerOpen}
+            onClose={() => setDrawerOpen(false)}
+            title="HAWK Adaptive Drawer"
+            description="Slide-over panel on desktop (>= 768px) and bottom sheet on mobile."
+            footer={
+              <div className="flex justify-end">
+                <Button variant="primary" onClick={() => setDrawerOpen(false)}>
+                  Done
+                </Button>
+              </div>
+            }
+          >
+            <p className="text-[var(--font-size-sm)] text-[var(--color-text-secondary)]">
+              Built with --color-surface-overlay, --shadow-lg, and zero backdrop-filter.
+            </p>
+          </Drawer>
         </section>
       </main>
 
