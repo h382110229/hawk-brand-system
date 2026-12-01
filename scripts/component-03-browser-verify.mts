@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 const PORT = 3004;
 const BASE_URL = `http://localhost:${PORT}`;
+const PNPM = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+const NPX = process.platform === "win32" ? "npx.cmd" : "npx";
 
 function resolveChromePath(): string {
   if (process.env.CHROME_PATH) {
@@ -69,10 +71,11 @@ function contrastRatio(c1: string, c2: string): number {
 
 async function startServer(): Promise<ReturnType<typeof spawn>> {
   return new Promise((resolve, reject) => {
-    const child = spawn("npx", ["next", "start", "-p", String(PORT)], {
+    const child = spawn(NPX, ["next", "start", "-p", String(PORT)], {
       cwd: PROJECT_ROOT,
       stdio: ["ignore", "pipe", "pipe"],
       env: { ...process.env, NODE_ENV: "production" },
+      shell: process.platform === "win32",
     });
     let started = false;
     const timeout = setTimeout(() => {
@@ -280,7 +283,7 @@ async function main() {
 
   console.log("Building...");
   await new Promise<void>((resolve, reject) => {
-    const p = spawn("pnpm", ["build"], { cwd: PROJECT_ROOT, stdio: "ignore" });
+    const p = spawn(PNPM, ["build"], { cwd: PROJECT_ROOT, stdio: "ignore", shell: process.platform === "win32" });
     p.on("exit", code => code === 0 ? resolve() : reject(new Error(`Build failed: ${code}`)));
   });
 
