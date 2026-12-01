@@ -4,6 +4,8 @@ All notable changes to `hawk-brand-system` will be documented in this file.
 
 ## [0.7.0] - 2026-12-01
 
+> **Visual breaking change (pre-1.0 minor)**: Light Mode palette and light logo assets are intentionally replaced. Downstream consumers pinned to `#4285F4` / white light-mode backgrounds must migrate; Dark Mode is unaffected.
+
 ### Changed
 - **Light Mode 统一为 Warm Paper + Deep Bronze Gold（Scheme A）**:
   - `tokens/color/light.json` 从 Google Blue `#4285F4` 迁移至深古铜金 `#9A6B1F`；画布改为暖纸色 `#FAFAF8`、卡片 `#F3F2EE`、控件表面 `#EAE8E1`，并同步更新 text / border / semantic / chart 色板。
