@@ -65,6 +65,11 @@
         "$type": "color",
         "$description": "长文阅读正文 — 柔和高可读对比度"
       },
+      "brand": {
+        "$value": "#D4AF37",
+        "$type": "color",
+        "$description": "品牌色文字 / 链接 — 与 Dark Hawk Gold 保持一致"
+      },
       "secondary": {
         "$value": "#A0A0A0",
         "$type": "color",

@@ -14,6 +14,7 @@
   --color-surface-input: #FFFFFF;
   --color-text-primary: #1A1D1E;
   --color-text-reading: #2E3436;
+  --color-text-brand: #8A5F1A;
   --color-text-secondary: #5C6366;
   --color-text-disabled: #959C9F;
   --color-text-on-primary: #FFFFFF;
@@ -121,6 +122,7 @@
   --color-surface-input: #111111;
   --color-text-primary: #EAEAEA;
   --color-text-reading: #D6D6D6;
+  --color-text-brand: #D4AF37;
   --color-text-secondary: #A0A0A0;
   --color-text-disabled: #666666;
   --color-text-on-primary: #0A0A0A;
@@ -157,6 +159,7 @@
     --color-surface-input: #111111;
     --color-text-primary: #EAEAEA;
     --color-text-reading: #D6D6D6;
+    --color-text-brand: #D4AF37;
     --color-text-secondary: #A0A0A0;
     --color-text-disabled: #666666;
     --color-text-on-primary: #0A0A0A;

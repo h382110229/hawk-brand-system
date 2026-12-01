@@ -136,6 +136,7 @@ function checkTokens(): CheckResult {
     "background.primary": "#0A0A0A",
     "background.secondary": "#141414",
     "background.tertiary": "#1E1E1E",
+    "text.brand": "#D4AF37",
   };
 
   const protectedLightColors: Record<string, string> = {
@@ -145,6 +146,7 @@ function checkTokens(): CheckResult {
     "background.primary": "#FAFAF8",
     "background.secondary": "#F3F2EE",
     "background.tertiary": "#EAE8E1",
+    "text.brand": "#8A5F1A",
   };
 
   function getNestedValue(obj: any, dotPath: string): unknown {

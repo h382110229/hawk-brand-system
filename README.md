@@ -16,7 +16,8 @@
 
 | Token | 值 | 用途 |
 | --- | --- | --- |
-| `color.brand.primary` | `#9A6B1F` | 主品牌色 / 按钮 / 链接（白字对比度 4.67:1，WCAG AA） |
+| `color.brand.primary` | `#9A6B1F` | 按钮底色 / 图标 / 边框 / 大字号标题（白字对比度 4.67:1；作为文字对暖纸仅 4.47:1，勿用于小字） |
+| `color.text.brand` | `#8A5F1A` | 品牌色小字 / 链接 / 标签（暖纸背景上 5.38:1，WCAG AA） |
 | `color.background.primary` | `#FAFAF8` | Warm Paper Canvas 主背景 |
 | `color.background.secondary` | `#F3F2EE` | Warm Soft Card 卡片背景 |
 | `color.background.tertiary` | `#EAE8E1` | Warm Control 控件 / Pill 表面 |

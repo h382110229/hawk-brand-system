@@ -21,6 +21,20 @@ function readJson(file: string): TokenGroup {
   return JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), "utf-8"));
 }
 
+function relativeLuminance(hex: string): number {
+  const channels = [1, 3, 5].map((start) => {
+    const value = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(fg: string, bg: string): number {
+  const a = relativeLuminance(fg);
+  const b = relativeLuminance(bg);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 function findTodoValues(obj: TokenGroup, p = ""): string[] {
   const errors: string[] = [];
   for (const [key, value] of Object.entries(obj)) {
@@ -221,6 +235,7 @@ describe("CSS variable namespacing", () => {
     expect(dark.background.primary.$value).toBe("#0A0A0A");
     expect(dark.background.secondary.$value).toBe("#141414");
     expect(dark.background.tertiary.$value).toBe("#1E1E1E");
+    expect(dark.text.brand.$value).toBe("#D4AF37");
 
     const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
     expect(light.brand.primary.$value).toBe("#9A6B1F");
@@ -229,6 +244,20 @@ describe("CSS variable namespacing", () => {
     expect(light.background.primary.$value).toBe("#FAFAF8");
     expect(light.background.secondary.$value).toBe("#F3F2EE");
     expect(light.background.tertiary.$value).toBe("#EAE8E1");
+    expect(light.text.brand.$value).toBe("#8A5F1A");
+  });
+
+  it("light brand text and on-primary button text meet WCAG AA", () => {
+    const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
+    const brandText = String(light.text.brand.$value);
+    const canvas = String(light.background.primary.$value);
+    const onPrimary = String(light.text["on-primary"].$value);
+    const primary = String(light.brand.primary.$value);
+
+    // #9A6B1F on #FAFAF8 is 4.47:1 — unsuitable for small text.
+    // text.brand uses a deeper bronze so links / labels reach AA.
+    expect(contrastRatio(brandText, canvas)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("dark theme shadows include 1px top specular inner highlight without backdrop-filter", () => {

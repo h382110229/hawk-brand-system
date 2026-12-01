@@ -119,6 +119,11 @@ export const COLORS_DARK: ColorToken[] = [
     "desc": "长文阅读正文 — 柔和高可读对比度"
   },
   {
+    "name": "text.brand",
+    "hex": "#D4AF37",
+    "desc": "品牌色文字 / 链接 — 与 Dark Hawk Gold 保持一致"
+  },
+  {
     "name": "text.secondary",
     "hex": "#A0A0A0",
     "desc": "次要文字"
@@ -280,6 +285,11 @@ export const COLORS_LIGHT: ColorToken[] = [
     "name": "text.reading",
     "hex": "#2E3436",
     "desc": "长文阅读正文 — 柔和高可读对比度"
+  },
+  {
+    "name": "text.brand",
+    "hex": "#8A5F1A",
+    "desc": "品牌色文字 / 链接 — 在 Warm Paper 上 5.38:1（WCAG AA 小字）"
   },
   {
     "name": "text.secondary",

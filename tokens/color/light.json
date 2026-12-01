@@ -80,6 +80,11 @@
         "$type": "color",
         "$description": "长文阅读正文 — 柔和高可读对比度"
       },
+      "brand": {
+        "$value": "#8A5F1A",
+        "$type": "color",
+        "$description": "品牌色文字 / 链接 — 在 Warm Paper 上 5.38:1（WCAG AA 小字）"
+      },
       "secondary": {
         "$value": "#5C6366",
         "$type": "color",
