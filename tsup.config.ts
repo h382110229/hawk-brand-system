@@ -8,6 +8,9 @@ export default defineConfig({
   dts: true,
   sourcemap: true,
   clean: true,
+  banner: {
+    js: '"use client";',
+  },
   outExtension({ format }) {
     return {
       js: format === "esm" ? ".js" : ".cjs",
