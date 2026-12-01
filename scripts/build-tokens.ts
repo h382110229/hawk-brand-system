@@ -248,7 +248,7 @@ function generateDTCGBundle() {
   const bundle = {
     $schema: "https://design-tokens.github.io/community-group/format/",
     $description: "HAWK Design System — Aggregated W3C DTCG Token Bundle",
-    $version: "0.5.0",
+    $version: "0.6.0",
     color: {
       dark: darkColors.color,
       light: lightColors.color,

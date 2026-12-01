@@ -67,7 +67,28 @@ hawk-brand-system/
 pnpm validate
 ```
 
-依次执行：`tokens:check` → `tokens:build` → `git diff --exit-code` 零漂移校验 → `brand:sync` → `lint` → `test` → `build`。
+依次执行：`tokens:check` → `tokens:build` → `git diff --exit-code` 零漂移校验 → `brand:sync` → `lint` → `test` → `build:lib` → `build`。
+
+## Phase 2 High-Order Components & Standalone Library (`v0.6.0`)
+
+### 新增高阶组件 (`src/components/`)
+
+- `Badge`: 非换行语义状态徽章（`default` / `brand` / `success` / `warning` / `error` / `info`，支持 `sm` / `md` 与 `dot` 状态点）。
+- `Skeleton`: Token 驱动的加载骨架屏（`text` / `rect` / `circle`，支持多行与 `prefers-reduced-motion: reduce` 降级）。
+- `Drawer`: 跨端自适应抽屉（桌面端 `>= 768px` 右侧滑出 `380px`，移动端 `< 768px` 底部 Sheet，支持 `Escape` 与遮罩关闭）。
+- `CommandPalette`: 全局命令面板（支持 `Cmd/Ctrl + K` 快捷键、实时过滤与 `ArrowDown`/`ArrowUp`/`Enter`/`Escape` 键盘导航）。
+- `DiffCard`: AI 内联代码 Diff 评审卡片（语义增删行高亮、等宽 `tabular-nums` 行号、44px 触控 `Accept` / `Reject` 操作）。
+- `Toast`: 非阻塞异步任务通知与进度条（`role="status"`、`aria-live="polite"`、支持 `inline` / `bottom-right` 定位）。
+
+### Barrel 导出与独立库构建 (`dist/`)
+
+```bash
+pnpm build:lib
+```
+
+通过 `tsup` 构建独立组件库产物至 `dist/`：
+- `src/components/index.ts` 与 `src/index.ts` 统一导出全部组件、Hooks（`usePointerTrack`）与 Token 工具。
+- 产物包含 ESM (`dist/index.js`)、CJS (`dist/index.cjs`)、TypeScript 声明 (`dist/index.d.ts`)、样式文件 (`dist/styles/*.css`) 与 DTCG Token Bundle (`dist/tokens.json`)。
 
 ## License
 

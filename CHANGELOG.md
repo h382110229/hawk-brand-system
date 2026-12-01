@@ -2,6 +2,25 @@
 
 All notable changes to `hawk-brand-system` will be documented in this file.
 
+## [0.6.0] - 2026-12-01
+
+### Added
+- **6 High-Order Token-Driven Components (`src/components/`)**:
+  - `Badge`: Semantic status pill with `whitespace-nowrap shrink-0`, `color-mix` tint/border, and optional status dot.
+  - `Skeleton`: Loading placeholder (`text`, `rect`, `circle`, multi-line) respecting `prefers-reduced-motion: reduce`.
+  - `Drawer`: Adaptive desktop slide-over (`--layout-drawer-width`) and mobile bottom sheet (`max-h-[75dvh]`, safe-area bottom padding) using `--color-surface-overlay` and `--shadow-lg` (zero `backdrop-filter`).
+  - `CommandPalette`: Keyboard-first command center with `Cmd/Ctrl + K`, case-insensitive filtering, and `listbox`/`option` navigation.
+  - `DiffCard`: AI inline diff review card with semantic added/removed accents, `tabular-nums` line numbers, and `44px` Accept/Reject actions.
+  - `Toast`: Non-blocking `Toast` / Async Job Pill with `aria-live="polite"`, optional progress bar, and dismiss button.
+- **Barrel Exports & Standalone Library Build (`dist/`)**:
+  - Added `src/components/index.ts` and `src/index.ts` barrel exports.
+  - Added `tsup` (`tsup.config.ts`) and `pnpm build:lib` to emit ESM, CJS, `.d.ts`, `dist/styles/*.css`, and `dist/tokens.json`.
+  - Integrated `pnpm build:lib` into `scripts/validate.sh` and `.github/workflows/ui-foundation-ci.yml`.
+- **Interactive Showcase, Unit Tests & Docs**:
+  - Added `#phase2-showcase` interactive section in `src/app/page.tsx`.
+  - Added Vitest unit tests (`badge.test.tsx`, `skeleton.test.tsx`, `drawer.test.tsx`, `command-palette.test.tsx`, `diff-card.test.tsx`, `toast.test.tsx`).
+  - Updated `README.md` and `CHANGELOG.md`.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added
