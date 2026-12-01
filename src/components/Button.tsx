@@ -34,7 +34,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   ),
   outline: cn(
     "bg-transparent",
-    "text-[var(--color-text-brand)]",
+    "text-hawk-text-brand",
     "border-[var(--color-brand-primary)]",
     "hover:bg-[var(--color-brand-primary)]",
     "hover:text-[var(--color-text-on-primary)]",

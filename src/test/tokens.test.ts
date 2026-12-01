@@ -35,6 +35,16 @@ function contrastRatio(fg: string, bg: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+/** Approximate the sRGB result of color-mix(in srgb, foreground p%, background). */
+function mixHex(fg: string, bg: string, p: number): string {
+  const channels = [1, 3, 5].map((start) => {
+    const f = parseInt(fg.slice(start, start + 2), 16);
+    const b = parseInt(bg.slice(start, start + 2), 16);
+    return Math.round(f * p + b * (1 - p)).toString(16).padStart(2, "0");
+  });
+  return `#${channels.join("")}`;
+}
+
 function findTodoValues(obj: TokenGroup, p = ""): string[] {
   const errors: string[] = [];
   for (const [key, value] of Object.entries(obj)) {
@@ -244,19 +254,31 @@ describe("CSS variable namespacing", () => {
     expect(light.background.primary.$value).toBe("#FAFAF8");
     expect(light.background.secondary.$value).toBe("#F3F2EE");
     expect(light.background.tertiary.$value).toBe("#EAE8E1");
-    expect(light.text.brand.$value).toBe("#8A5F1A");
+    expect(light.text.brand.$value).toBe("#7A5316");
   });
 
-  it("light brand text and on-primary button text meet WCAG AA", () => {
+  it("light brand text and on-primary button text meet WCAG AA on real surfaces", () => {
     const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
     const brandText = String(light.text.brand.$value);
-    const canvas = String(light.background.primary.$value);
     const onPrimary = String(light.text["on-primary"].$value);
     const primary = String(light.brand.primary.$value);
+    const canvas = String(light.background.primary.$value);
+    const card = String(light.background.secondary.$value);
+    const control = String(light.background.tertiary.$value);
 
     // #9A6B1F on #FAFAF8 is 4.47:1 — unsuitable for small text.
     // text.brand uses a deeper bronze so links / labels reach AA.
     expect(contrastRatio(brandText, canvas)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brandText, card)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brandText, control)).toBeGreaterThanOrEqual(4.5);
+
+    // Badge brand uses a 12% bronze tint background; check the composited color
+    // over each light surface, not just the flat canvas.
+    for (const surface of [canvas, card, control, String(light.surface.elevated.$value)]) {
+      expect(contrastRatio(brandText, mixHex(primary, surface, 0.12))).toBeGreaterThanOrEqual(4.5);
+    }
+
+    // Outline button hover/active fills with primary and switches to on-primary text.
     expect(contrastRatio(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
   });
 

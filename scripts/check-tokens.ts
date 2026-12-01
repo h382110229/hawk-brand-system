@@ -146,7 +146,7 @@ function checkTokens(): CheckResult {
     "background.primary": "#FAFAF8",
     "background.secondary": "#F3F2EE",
     "background.tertiary": "#EAE8E1",
-    "text.brand": "#8A5F1A",
+    "text.brand": "#7A5316",
   };
 
   function getNestedValue(obj: any, dotPath: string): unknown {

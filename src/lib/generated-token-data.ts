@@ -288,8 +288,8 @@ export const COLORS_LIGHT: ColorToken[] = [
   },
   {
     "name": "text.brand",
-    "hex": "#8A5F1A",
-    "desc": "品牌色文字 / 链接 — 在 Warm Paper 上 5.38:1（WCAG AA 小字）"
+    "hex": "#7A5316",
+    "desc": "品牌色文字 / 链接 — 暖纸 5.64:1；12% 铜金染色卡片 5.29:1 / 控件 4.86:1（WCAG AA 小字）"
   },
   {
     "name": "text.secondary",

@@ -10,7 +10,8 @@ All notable changes to `hawk-brand-system` will be documented in this file.
 - **Light Mode 统一为 Warm Paper + Deep Bronze Gold（Scheme A）**:
   - `tokens/color/light.json` 从 Google Blue `#4285F4` 迁移至深古铜金 `#9A6B1F`；画布改为暖纸色 `#FAFAF8`、卡片 `#F3F2EE`、控件表面 `#EAE8E1`，并同步更新 text / border / semantic / chart 色板。
   - Primary 按钮使用白字 `#FFFFFF`（`#FFFFFF` on `#9A6B1F` = 4.67:1，WCAG AA）；Dark Mode token 与深色资产保持不变。
-  - 新增 `color.text.brand`：Light 为 `#8A5F1A`（暖纸上 5.38:1，满足小字 AA），用于链接、Outline Button 文字与 Brand Badge；`#9A6B1F` 保留给按钮底色、图标、边框与大字号标题（其暖纸文字对比度仅 4.47:1）。Dark 的 `color.text.brand` 镜像 `#D4AF37`，视觉零变化。
+  - 新增 `color.text.brand`：Light 为 `#7A5316`（暖纸 5.64:1；Badge 的 12% 铜金染色底色最差 4.86:1，满足小字 AA），用于链接、Outline Button 文字与 Brand Badge；`#9A6B1F` 保留给按钮底色、图标、边框与大字号标题（其暖纸文字对比度仅 4.47:1）。Dark 的 `color.text.brand` 镜像 `#D4AF37`，视觉零变化。
+  - 品牌文字改用 Tailwind 语义类 `text-hawk-text-brand`（由 `--color-hawk-text-brand` 映射生成）；对比度回归测试覆盖平铺暖纸/卡片/控件色与 12% 铜金染色后的实际底色。
 - **统一 Black-Gold Logo 徽章**:
   - `assets/logo-candidates/round6-selected/light/{full,mark,icon}.svg` 改为 `#141414` 黑底 + `#D4AF37` 金线，保留完全相同的四字母交织路径与 `viewBox="0 0 1024 1024"`。
   - 重新生成 `light/*.png`（含 `icon-32.png` / `icon-16.png`）并通过 `pnpm brand:sync` 同步至 `public/brand/hawk-*-light.*`。
