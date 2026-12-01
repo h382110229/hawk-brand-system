@@ -156,8 +156,57 @@ describe("Mouse FX & usePointerTrack", () => {
     expect(css).toContain(".fx-glow-border");
     expect(css).toContain(".fx-grid");
     expect(css).toContain(".fx-crosshair");
+    expect(css).toContain("transform: translateY(var(--pointer-y))");
+    expect(css).toContain("transform: translateX(var(--pointer-x))");
+    expect(css).toContain("will-change: transform");
     expect(css).toContain("@media (hover: hover) and (pointer: fine)");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).not.toContain("backdrop-filter");
+  });
+
+  it("ignores touch pointerType events on hybrid fine-pointer devices", () => {
+    mockMatchMedia({ reducedMotion: false, finePointer: true });
+    render(<PointerTrackHarness />);
+    const box = screen.getByTestId("fx-box");
+
+    const touchEvent = new MouseEvent("pointermove", {
+      bubbles: true,
+      clientX: 120,
+      clientY: 80,
+    });
+    Object.defineProperty(touchEvent, "pointerType", { value: "touch" });
+    box.dispatchEvent(touchEvent);
+
+    expect(box).not.toHaveAttribute("data-pointer-active");
+    expect(box.style.getPropertyValue("--pointer-x")).toBe("");
+    expect(box.style.getPropertyValue("--pointer-y")).toBe("");
+  });
+
+  it("cleans up active pointer attributes and CSS vars when disabled flips to true", () => {
+    mockMatchMedia({ reducedMotion: false, finePointer: true });
+    const { rerender } = render(<PointerTrackHarness disabled={false} />);
+    const box = screen.getByTestId("fx-box");
+    vi.spyOn(box, "getBoundingClientRect").mockReturnValue({
+      left: 0,
+      top: 0,
+      right: 200,
+      bottom: 200,
+      width: 200,
+      height: 200,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    box.dispatchEvent(
+      new MouseEvent("pointermove", { bubbles: true, clientX: 80, clientY: 60 })
+    );
+    expect(box).toHaveAttribute("data-pointer-active", "true");
+    expect(box.style.getPropertyValue("--pointer-x")).toBe("80px");
+
+    rerender(<PointerTrackHarness disabled={true} />);
+    expect(box).not.toHaveAttribute("data-pointer-active");
+    expect(box.style.getPropertyValue("--pointer-x")).toBe("");
+    expect(box.style.getPropertyValue("--pointer-y")).toBe("");
   });
 });

@@ -54,6 +54,10 @@ export function usePointerTrack<T extends HTMLElement>(
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
+
       const rect = el.getBoundingClientRect();
       latestX = Math.round(event.clientX - rect.left);
       latestY = Math.round(event.clientY - rect.top);
@@ -82,6 +86,9 @@ export function usePointerTrack<T extends HTMLElement>(
       }
       el.removeEventListener("pointermove", handlePointerMove);
       el.removeEventListener("pointerleave", handlePointerLeave);
+      el.removeAttribute("data-pointer-active");
+      el.style.removeProperty("--pointer-x");
+      el.style.removeProperty("--pointer-y");
     };
   }, [disabled]);
 

@@ -99,10 +99,12 @@
   }
 
   .fx-crosshair::before {
+    top: 0;
     left: 0;
     right: 0;
-    top: var(--pointer-y);
     height: 1px;
+    transform: translateY(var(--pointer-y));
+    will-change: transform;
     background: linear-gradient(
       to right,
       transparent,
@@ -114,8 +116,10 @@
   .fx-crosshair::after {
     top: 0;
     bottom: 0;
-    left: var(--pointer-x);
+    left: 0;
     width: 1px;
+    transform: translateX(var(--pointer-x));
+    will-change: transform;
     background: linear-gradient(
       to bottom,
       transparent,
