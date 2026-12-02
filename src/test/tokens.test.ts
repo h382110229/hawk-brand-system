@@ -21,6 +21,30 @@ function readJson(file: string): TokenGroup {
   return JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, file), "utf-8"));
 }
 
+function relativeLuminance(hex: string): number {
+  const channels = [1, 3, 5].map((start) => {
+    const value = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(fg: string, bg: string): number {
+  const a = relativeLuminance(fg);
+  const b = relativeLuminance(bg);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+/** Approximate the sRGB result of color-mix(in srgb, foreground p%, background). */
+function mixHex(fg: string, bg: string, p: number): string {
+  const channels = [1, 3, 5].map((start) => {
+    const f = parseInt(fg.slice(start, start + 2), 16);
+    const b = parseInt(bg.slice(start, start + 2), 16);
+    return Math.round(f * p + b * (1 - p)).toString(16).padStart(2, "0");
+  });
+  return `#${channels.join("")}`;
+}
+
 function findTodoValues(obj: TokenGroup, p = ""): string[] {
   const errors: string[] = [];
   for (const [key, value] of Object.entries(obj)) {
@@ -221,14 +245,41 @@ describe("CSS variable namespacing", () => {
     expect(dark.background.primary.$value).toBe("#0A0A0A");
     expect(dark.background.secondary.$value).toBe("#141414");
     expect(dark.background.tertiary.$value).toBe("#1E1E1E");
+    expect(dark.text.brand.$value).toBe("#D4AF37");
 
     const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
-    expect(light.brand.primary.$value).toBe("#4285F4");
-    expect(light.brand["primary-light"].$value).toBe("#669DF6");
-    expect(light.brand["primary-dark"].$value).toBe("#1A73E8");
-    expect(light.background.primary.$value).toBe("#FFFFFF");
-    expect(light.background.secondary.$value).toBe("#F8F9FA");
-    expect(light.background.tertiary.$value).toBe("#F1F3F4");
+    expect(light.brand.primary.$value).toBe("#9A6B1F");
+    expect(light.brand["primary-light"].$value).toBe("#B6822B");
+    expect(light.brand["primary-dark"].$value).toBe("#7A5316");
+    expect(light.background.primary.$value).toBe("#FAFAF8");
+    expect(light.background.secondary.$value).toBe("#F3F2EE");
+    expect(light.background.tertiary.$value).toBe("#EAE8E1");
+    expect(light.text.brand.$value).toBe("#7A5316");
+  });
+
+  it("light brand text and on-primary button text meet WCAG AA on real surfaces", () => {
+    const light = readJson("color/light.json").color as Record<string, Record<string, TokenValue>>;
+    const brandText = String(light.text.brand.$value);
+    const onPrimary = String(light.text["on-primary"].$value);
+    const primary = String(light.brand.primary.$value);
+    const canvas = String(light.background.primary.$value);
+    const card = String(light.background.secondary.$value);
+    const control = String(light.background.tertiary.$value);
+
+    // #9A6B1F on #FAFAF8 is 4.47:1 — unsuitable for small text.
+    // text.brand uses a deeper bronze so links / labels reach AA.
+    expect(contrastRatio(brandText, canvas)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brandText, card)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brandText, control)).toBeGreaterThanOrEqual(4.5);
+
+    // Badge brand uses a 12% bronze tint background; check the composited color
+    // over each light surface, not just the flat canvas.
+    for (const surface of [canvas, card, control, String(light.surface.elevated.$value)]) {
+      expect(contrastRatio(brandText, mixHex(primary, surface, 0.12))).toBeGreaterThanOrEqual(4.5);
+    }
+
+    // Outline button hover/active fills with primary and switches to on-primary text.
+    expect(contrastRatio(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("dark theme shadows include 1px top specular inner highlight without backdrop-filter", () => {
@@ -257,7 +308,12 @@ describe("CSS variable namespacing", () => {
     expect(fs.existsSync(tailwindThemePath)).toBe(true);
 
     const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf-8"));
-    expect(bundle.$version).toBe("0.6.0");
+    expect(bundle.$version).toBe("0.7.0");
+    expect(bundle.$metadata.version).toBe("0.7.0");
+    expect(bundle.$metadata.protectedBrandColors.light).toEqual({
+      primary: "#9A6B1F",
+      background: "#FAFAF8",
+    });
     expect(bundle.layout).toBeDefined();
     expect(bundle.shadow).toBeDefined();
 

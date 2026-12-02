@@ -73,9 +73,7 @@ describe("Button", () => {
       render(<Button variant="outline">Outline</Button>);
       const btn = screen.getByRole("button");
       expect(btn.className).toContain("bg-transparent");
-      expect(btn.className).toContain(
-        "text-[var(--color-brand-primary)]"
-      );
+      expect(btn.className).toContain("text-hawk-text-brand");
     });
 
     it("renders ghost variant", () => {

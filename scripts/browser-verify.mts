@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 
 const PORT = 3002;
 const BASE_URL = `http://localhost:${PORT}`;
+const PNPM = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 
 function resolveChromePath(): string {
   // 1. Explicit env
@@ -103,10 +104,11 @@ async function run(): Promise<void> {
   // Build production version first
   console.log("Building production bundle...");
   const buildResult = await new Promise<number>((resolve) => {
-    const build = spawn("pnpm", ["build"], {
+    const build = spawn(PNPM, ["build"], {
       cwd: PROJECT_ROOT,
       stdio: "pipe",
       env: { ...process.env, NODE_ENV: "production" },
+      shell: process.platform === "win32",
     });
     let output = "";
     build.stdout?.on("data", (d: Buffer) => {
@@ -128,10 +130,11 @@ async function run(): Promise<void> {
 
   // Start Next.js production server
   console.log(`Starting Next.js production server on port ${PORT}...`);
-  const server = spawn("pnpm", ["start", "--port", String(PORT)], {
+  const server = spawn(PNPM, ["start", "--port", String(PORT)], {
     cwd: PROJECT_ROOT,
     stdio: "pipe",
     env: { ...process.env, NODE_ENV: "production" },
+    shell: process.platform === "win32",
   });
 
   let serverOutput = "";
@@ -226,9 +229,9 @@ async function run(): Promise<void> {
           getComputedStyle(document.body).backgroundColor
         );
 
-        // Parse bg color
+        // Parse bg color — light mode uses the Warm Paper Canvas (#FAFAF8)
         const expectedBg =
-          theme === "dark" ? "rgb(10, 10, 10)" : "rgb(255, 255, 255)";
+          theme === "dark" ? "rgb(10, 10, 10)" : "rgb(250, 250, 248)";
 
         // 4. Check Tailwind layout styles are applied
         const tailwindApplied = await page.evaluate(() => {

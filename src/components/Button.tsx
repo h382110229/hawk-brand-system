@@ -34,7 +34,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   ),
   outline: cn(
     "bg-transparent",
-    "text-[var(--color-brand-primary)]",
+    "text-hawk-text-brand",
     "border-[var(--color-brand-primary)]",
     "hover:bg-[var(--color-brand-primary)]",
     "hover:text-[var(--color-text-on-primary)]",
@@ -117,7 +117,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     // Tailwind's button { color: inherit } + body color override.
     // Uses --color-text-on-primary token which provides ≥ 4.5:1 contrast
     // against --color-brand-primary in both themes:
-    //   Light: #202124 on #4285F4 = 4.52:1
+    //   Light: #FFFFFF on #9A6B1F = 4.67:1 (Deep Bronze Gold)
     //   Dark:  #0A0A0A on #D4AF37 = 9.42:1
     const primaryTextStyle: React.CSSProperties | undefined =
       variant === "primary"

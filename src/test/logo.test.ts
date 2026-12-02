@@ -45,10 +45,15 @@ describe("Logo SVG validation", () => {
     expect(content).toContain("#0A0A0A");
   });
 
-  it("light variants use correct colors", () => {
-    const content = fs.readFileSync(path.join(LOGO_DIR, "light/full.svg"), "utf-8");
-    expect(content).toContain("#4285F4");
-    expect(content).toContain("#FFFFFF");
+  it("light variants use the unified Black-Gold badge colors", () => {
+    const full = fs.readFileSync(path.join(LOGO_DIR, "light/full.svg"), "utf-8");
+    expect(full).toContain("#D4AF37");
+    expect(full).toContain("#141414");
+
+    for (const variant of ["mark", "icon"]) {
+      const content = fs.readFileSync(path.join(LOGO_DIR, `light/${variant}.svg`), "utf-8");
+      expect(content).toContain("#D4AF37");
+    }
   });
 
   it("mark paths are present in mark.svg", () => {

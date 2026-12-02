@@ -35,7 +35,7 @@ function SectionHeader({ id, title, subtitle }: { id: string; title: string; sub
   return (
     <div id={id} className="scroll-mt-20 mb-12">
       <h2
-        className="text-[var(--font-size-4xl)] font-[var(--font-weight-bold)] text-[var(--color-brand-primary,var(--color-text-primary))] mb-2"
+        className="text-[var(--font-size-4xl)] font-[var(--font-weight-bold)] text-hawk-text-brand mb-2"
       >
         {title}
       </h2>
@@ -89,7 +89,7 @@ export default function Home() {
       <section className="flex flex-col items-center justify-center min-h-[70vh] text-center py-16 px-8">
         <HawkLogo variant="full" width={320} height={320} />
         <h1
-          className="font-[var(--font-family-logo,var(--font-family-heading))] text-[var(--font-size-4xl)] font-[var(--font-weight-bold)] tracking-[var(--letter-spacing-wide)] mt-8 text-[var(--color-brand-primary,var(--color-text-primary))]"
+          className="font-[var(--font-family-logo,var(--font-family-heading))] text-[var(--font-size-4xl)] font-[var(--font-weight-bold)] tracking-[var(--letter-spacing-wide)] mt-8 text-hawk-text-brand"
         >
           HAWK
         </h1>
@@ -187,7 +187,10 @@ export default function Home() {
                   className="h-20"
                   style={{
                     background: c.hex,
-                    border: c.hex === "#FFFFFF" || c.hex === "#0A0A0A"
+                    border:
+                      c.hex === "#FFFFFF" ||
+                      c.hex === "#FAFAF8" ||
+                      c.hex === "#0A0A0A"
                       ? "1px solid var(--color-border-default)"
                       : "none",
                   }}

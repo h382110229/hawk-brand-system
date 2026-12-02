@@ -34,7 +34,7 @@ const variantClasses: Record<BadgeVariant, string> = {
   brand: cn(
     "bg-[color-mix(in_srgb,var(--color-brand-primary)_12%,transparent)]",
     "border-[color-mix(in_srgb,var(--color-brand-primary)_28%,transparent)]",
-    "text-[var(--color-brand-primary)]"
+    "text-hawk-text-brand"
   ),
   success: cn(
     "bg-[color-mix(in_srgb,var(--color-semantic-success)_12%,transparent)]",
