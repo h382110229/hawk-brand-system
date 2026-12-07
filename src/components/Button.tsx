@@ -1,8 +1,14 @@
 "use client";
 
 import React, { forwardRef } from "react";
+import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "destructive";
 type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps
@@ -11,11 +17,6 @@ export interface ButtonProps
   size?: ButtonSize;
   loading?: boolean;
   fullWidth?: boolean;
-}
-
-/** Merge class names, filtering falsy values */
-function cn(...classes: (string | undefined | false)[]): string {
-  return classes.filter(Boolean).join(" ");
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -47,6 +48,13 @@ const variantStyles: Record<ButtonVariant, string> = {
     "border-transparent",
     "hover:bg-[var(--color-background-tertiary)]",
     "active:bg-[var(--color-background-tertiary)]"
+  ),
+  destructive: cn(
+    "bg-[var(--color-semantic-error)]",
+    "text-white",
+    "border-transparent",
+    "hover:opacity-90",
+    "active:opacity-80"
   ),
 };
 

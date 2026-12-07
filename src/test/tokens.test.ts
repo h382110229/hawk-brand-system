@@ -282,6 +282,19 @@ describe("CSS variable namespacing", () => {
     expect(contrastRatio(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("dark text.error meets WCAG AA on dark primary, secondary, and tertiary backgrounds", () => {
+    const dark = readJson("color/dark.json").color as Record<
+      string,
+      Record<string, TokenValue>
+    >;
+    const errorText = String(dark.text.error.$value);
+
+    for (const surface of ["primary", "secondary", "tertiary"] as const) {
+      const background = String(dark.background[surface].$value);
+      expect(contrastRatio(errorText, background)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("dark theme shadows include 1px top specular inner highlight without backdrop-filter", () => {
     const elevation = readJson("elevation.json") as {
       shadow: { dark: Record<string, TokenValue> };

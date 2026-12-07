@@ -95,4 +95,63 @@ describe("CommandPalette", () => {
     fireEvent.keyDown(input, { key: "Escape" });
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
+
+  it("locks body scroll while open and restores the previous value on close", () => {
+    document.body.style.overflow = "auto";
+
+    const { rerender } = render(
+      <CommandPalette open={true} onOpenChange={vi.fn()} items={makeItems()} />
+    );
+    expect(document.body.style.overflow).toBe("hidden");
+
+    rerender(
+      <CommandPalette open={false} onOpenChange={vi.fn()} items={makeItems()} />
+    );
+    expect(document.body.style.overflow).toBe("auto");
+
+    document.body.style.overflow = "";
+  });
+
+  it("focuses the input on open", () => {
+    render(
+      <CommandPalette open={true} onOpenChange={vi.fn()} items={makeItems()} />
+    );
+    expect(document.activeElement).toBe(screen.getByRole("textbox"));
+  });
+
+  it("wraps Tab and Shift+Tab focus within the dialog", () => {
+    render(
+      <CommandPalette open={true} onOpenChange={vi.fn()} items={makeItems()} />
+    );
+
+    const input = screen.getByRole("textbox");
+    const options = screen.getAllByRole("option");
+    const lastOption = options[options.length - 1];
+
+    input.focus();
+    fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(lastOption);
+
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("restores focus to the previously focused element on close", () => {
+    const trigger = document.createElement("button");
+    trigger.textContent = "Open commands";
+    document.body.appendChild(trigger);
+    trigger.focus();
+
+    const { rerender } = render(
+      <CommandPalette open={true} onOpenChange={vi.fn()} items={makeItems()} />
+    );
+    expect(document.activeElement).toBe(screen.getByRole("textbox"));
+
+    rerender(
+      <CommandPalette open={false} onOpenChange={vi.fn()} items={makeItems()} />
+    );
+    expect(document.activeElement).toBe(trigger);
+
+    trigger.remove();
+  });
 });

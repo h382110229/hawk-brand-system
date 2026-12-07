@@ -223,7 +223,7 @@ describe("Input", () => {
     it("default input has default border class", () => {
       render(<Input />);
       expect(screen.getByRole("textbox").className).toContain(
-        "border-[var(--color-border-default)]"
+        "border-[var(--color-border-input)]"
       );
     });
   });
@@ -328,7 +328,7 @@ describe("Input", () => {
     it("uses CSS variables for background", () => {
       render(<Input />);
       expect(screen.getByRole("textbox").className).toContain(
-        "var(--color-background-primary)"
+        "var(--color-surface-input)"
       );
     });
 

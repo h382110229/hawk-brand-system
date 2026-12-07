@@ -52,14 +52,14 @@ describe("Card", () => {
     it("defaults to elevated variant", () => {
       render(<Card data-testid="card" />);
       const card = screen.getByTestId("card");
-      expect(card.className).toContain("shadow-[var(--elevation-low)]");
+      expect(card.className).toContain("shadow-[var(--shadow-sm)]");
       expect(card.className).toContain("border-[var(--color-border-default)]");
     });
 
     it("renders elevated variant explicitly", () => {
       render(<Card variant="elevated" data-testid="card" />);
       const card = screen.getByTestId("card");
-      expect(card.className).toContain("shadow-[var(--elevation-low)]");
+      expect(card.className).toContain("shadow-[var(--shadow-sm)]");
     });
 
     it("renders outlined variant with no shadow", () => {
@@ -147,21 +147,43 @@ describe("Card", () => {
       expect(footer.className).toContain("border-[var(--color-border-default)]");
     });
 
-    it("content section removes top padding when header is present", () => {
+    it("content section keeps top padding when header is present", () => {
       render(<Card header={<h3>Title</h3>} data-testid="card">Body</Card>);
-      const card = screen.getByTestId("card");
-      // The content div is the second child (after header)
-      const contentDiv = card.querySelectorAll("div")[0];
-      expect(contentDiv.className).toContain("pt-0");
+      const contentDiv = screen.getByTestId("card").querySelector("div");
+      expect(contentDiv?.className).toContain("p-[var(--spacing-6)]");
+      expect(contentDiv?.className).not.toContain("pt-0");
     });
 
-    it("content section removes bottom padding when footer is present", () => {
+    it("content section keeps bottom padding when footer is present", () => {
       render(<Card footer={<span>Footer</span>} data-testid="card">Body</Card>);
-      const card = screen.getByTestId("card");
-      // The content div is the first child (before footer)
-      const contentDiv = card.querySelectorAll("div")[0];
-      expect(contentDiv.className).toContain("pb-0");
+      const contentDiv = screen.getByTestId("card").querySelector("div");
+      expect(contentDiv?.className).toContain("p-[var(--spacing-6)]");
+      expect(contentDiv?.className).not.toContain("pb-0");
     });
+
+    it.each([
+      ["lg", "p-[var(--spacing-6)]"],
+      ["md", "p-[var(--spacing-4)]"],
+    ] as const)(
+      "retains full %s content padding when header and footer are both present",
+      (padding, paddingClass) => {
+        render(
+          <Card
+            padding={padding}
+            header={<h3>Title</h3>}
+            footer={<span>Footer</span>}
+            data-testid="card"
+          >
+            Body content
+          </Card>
+        );
+
+        const contentDiv = screen.getByTestId("card").querySelector("div");
+        expect(contentDiv).toHaveClass(paddingClass);
+        expect(contentDiv?.className).not.toContain("pt-0");
+        expect(contentDiv?.className).not.toContain("pb-0");
+      }
+    );
 
     it("header respects padding prop", () => {
       render(<Card padding="md" header={<h3>Title</h3>}>Body</Card>);
@@ -237,7 +259,7 @@ describe("Card", () => {
     it("uses CSS variables for elevation", () => {
       render(<Card data-testid="card" />);
       const card = screen.getByTestId("card");
-      expect(card.className).toContain("var(--elevation-low)");
+      expect(card.className).toContain("var(--shadow-sm)");
     });
 
     it("uses CSS variables for spacing in content", () => {

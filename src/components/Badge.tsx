@@ -1,6 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
+import { cn } from "@/lib/cn";
 
 export type BadgeVariant =
   | "default"
@@ -19,10 +20,6 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: BadgeSize;
   /** Render a leading status dot indicator. */
   dot?: boolean;
-}
-
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
 }
 
 const variantClasses: Record<BadgeVariant, string> = {

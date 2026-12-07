@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
+import { cn } from "@/lib/cn";
 
 export interface CommandPaletteItem {
   id: string;
@@ -26,10 +28,6 @@ export interface CommandPaletteProps {
   className?: string;
 }
 
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
-}
-
 /**
  * HAWK CommandPalette component.
  *
@@ -47,6 +45,9 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useDialogA11y(open, dialogRef, { initialFocusRef: inputRef });
 
   // Global Cmd/Ctrl + K shortcut
   useEffect(() => {
@@ -63,14 +64,11 @@ export function CommandPalette({
     return () => document.removeEventListener("keydown", handleGlobalKeyDown);
   }, [enableShortcut, open, onOpenChange]);
 
-  // Reset state & focus input when opened
+  // Reset state when opened; initial focus is handled by useDialogA11y.
   useEffect(() => {
     if (open) {
       setQuery("");
       setActiveIndex(0);
-      requestAnimationFrame(() => {
-        inputRef.current?.focus();
-      });
     }
   }, [open]);
 
@@ -137,6 +135,7 @@ export function CommandPalette({
 
       {/* Dialog */}
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"

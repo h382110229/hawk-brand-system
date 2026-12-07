@@ -31,7 +31,9 @@ export {
 } from "./DiffCard";
 export {
   Toast,
+  ToastContainer,
   type ToastProps,
+  type ToastContainerProps,
   type ToastStatus,
   type ToastPosition,
 } from "./Toast";

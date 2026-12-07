@@ -140,7 +140,7 @@ export const COLORS_DARK: ColorToken[] = [
   },
   {
     "name": "text.error",
-    "hex": "#EA4335",
+    "hex": "#F87171",
     "desc": "Error text — accessible contrast on primary background"
   },
   {

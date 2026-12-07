@@ -2,6 +2,7 @@
 
 import React, { forwardRef, useCallback } from "react";
 import { usePointerTrack } from "@/hooks/usePointerTrack";
+import { cn } from "@/lib/cn";
 
 type CardVariant = "elevated" | "outlined";
 type CardPadding = "md" | "lg";
@@ -23,15 +24,10 @@ export interface CardProps extends React.HTMLAttributes<HTMLElement> {
   footer?: React.ReactNode;
 }
 
-/** Merge class names, filtering falsy values */
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
-}
-
 const variantStyles: Record<CardVariant, string> = {
   elevated: cn(
     "border border-[var(--color-border-default)]",
-    "shadow-[var(--elevation-low)]"
+    "shadow-[var(--shadow-sm)]"
   ),
   outlined: cn(
     "border border-[var(--color-border-default)]",
@@ -138,17 +134,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
       )}
 
       {/* Content */}
-      <div
-        className={cn(
-          paddingStyles[padding],
-          // When header present, remove top padding (header has its own)
-          header ? "pt-0" : undefined,
-          // When footer present, remove bottom padding (footer has its own)
-          footer ? "pb-0" : undefined
-        )}
-      >
-        {children}
-      </div>
+      <div className={cn(paddingStyles[padding])}>{children}</div>
 
       {/* Footer */}
       {footer && (
