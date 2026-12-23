@@ -25,6 +25,8 @@
     "validate": "bash scripts/validate.sh",
     "tokens:build": "tsx scripts/build-tokens.ts",
     "tokens:check": "tsx scripts/check-tokens.ts",
+    "build:tokens": "tsx scripts/build-tokens.ts",
+    "check:tokens": "tsx scripts/check-tokens.ts",
     "brand:sync": "tsx scripts/brand-sync.ts",
     "logos:render": "node --experimental-strip-types --no-warnings scripts/render-logo-pngs.mts",
     "browser:verify": "node --experimental-strip-types --no-warnings scripts/browser-verify.mts",

@@ -40,9 +40,17 @@ describe("Generated token data", () => {
     expect(content).toContain("export const COLORS_DARK");
   });
 
-  it("generated file contains COLORS_LIGHT export", () => {
+  it("generated file contains all 6 theme exports and HAWK_THEMES metadata", () => {
     const content = fs.readFileSync(GENERATED_FILE, "utf-8");
+    expect(content).toContain("export type HawkTheme");
+    expect(content).toContain("export const HAWK_THEMES");
+    expect(content).toContain("export const COLORS_DARK");
     expect(content).toContain("export const COLORS_LIGHT");
+    expect(content).toContain("export const COLORS_JIHUO");
+    expect(content).toContain("export const COLORS_JIHUO_DARK");
+    expect(content).toContain("export const COLORS_XIAOHUO");
+    expect(content).toContain("export const COLORS_XIAOHUO_NIGHT");
+    expect(content).toContain("export const COLORS_BY_THEME");
   });
 
   it("dark colors match token JSON values", () => {

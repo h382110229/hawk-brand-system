@@ -1,0 +1,367 @@
+/* HAWK v0.7.0 Theme-Specific 60fps Precision Motion & Texture Primitives */
+/* Strictly GPU-composited (transform / opacity). Pure opaque surfaces. */
+/* Respects @media (hover: none) and @media (prefers-reduced-motion: reduce). */
+
+/* Scope text color cleanly inside nested [data-theme] containers */
+[data-theme] {
+  color: var(--color-text-primary);
+}
+
+/* Theme-driven card corner radius (keeps rounded-[var(--radius-lg)] class compatible) */
+[data-hawk-card="true"] {
+  border-radius: var(--theme-radius-card, var(--radius-lg));
+}
+
+/* ── 1. Liquid Chrome Beam Rail (.fx-beam-rail) ──────────────────────────── */
+@keyframes hawk-beam-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  42% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+@keyframes hawk-beam-pulse-once {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+.fx-beam-rail {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-beam-rail-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.fx-beam-rail-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--fx-beam-color, rgba(228, 228, 231, 0.58)) 48%,
+    var(--color-text-primary) 50%,
+    var(--fx-beam-color, rgba(228, 228, 231, 0.58)) 52%,
+    transparent 100%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: hawk-beam-sweep 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.fx-beam-rail-bottom .fx-beam-rail-line {
+  top: auto;
+  bottom: 0;
+}
+
+/* Hover / manual transient sweep */
+.fx-beam-rail[data-beam-pulse="true"] .fx-beam-rail-line::after {
+  animation: hawk-beam-pulse-once 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-beam-rail:hover .fx-beam-rail-line::after {
+    animation: hawk-beam-pulse-once 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+}
+
+/* ── 2. Precision Corner Ticks (.fx-corner-ticks) ────────────────────────── */
+.fx-corner-ticks {
+  position: relative;
+}
+
+.fx-tick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 3;
+  border-color: var(--color-border-input);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.72;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.fx-tick-tl {
+  top: 4px;
+  left: 4px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.fx-tick-tr {
+  top: 4px;
+  right: 4px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.fx-tick-bl {
+  bottom: 4px;
+  left: 4px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.fx-tick-br {
+  bottom: 4px;
+  right: 4px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-corner-ticks:hover .fx-tick {
+    opacity: 1;
+    border-color: var(--color-text-primary);
+  }
+  .fx-corner-ticks:hover .fx-tick-tl {
+    transform: translate(2px, 2px);
+  }
+  .fx-corner-ticks:hover .fx-tick-tr {
+    transform: translate(-2px, 2px);
+  }
+  .fx-corner-ticks:hover .fx-tick-bl {
+    transform: translate(2px, -2px);
+  }
+  .fx-corner-ticks:hover .fx-tick-br {
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* ── 3. Swiss Coordinate Background Grid (.fx-swiss-grid) ────────────────── */
+.fx-swiss-grid {
+  background-image:
+    linear-gradient(to right, var(--fx-grid-color, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fx-grid-color, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: top center;
+}
+
+[data-theme="jihuo"] .fx-swiss-grid-mask,
+[data-theme="jihuo-dark"] .fx-swiss-grid-mask {
+  opacity: 1;
+}
+
+.fx-swiss-grid-mask {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background-image:
+    linear-gradient(to right, var(--fx-grid-color, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fx-grid-color, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 0%, transparent 100%);
+}
+
+/* ── 4. Geometric Reticle & Diamond HUD (⌖ / ◈) ─────────────────────────── */
+@keyframes hawk-reticle-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hawk-diamond-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.fx-hud-reticle {
+  display: inline-block;
+  animation: hawk-reticle-spin 14s linear infinite;
+  will-change: transform;
+}
+
+.fx-hud-diamond {
+  display: inline-block;
+  animation: hawk-diamond-pulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ── 5. Primary Button Diagonal Metallic Sheen (.hawk-btn-primary) ───────── */
+.hawk-btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--motion-duration-fast, 120ms) var(--motion-easing-default, ease),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hawk-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 44%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-160%) skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hawk-btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  .hawk-btn-primary:not(:disabled):hover::after {
+    opacity: 1;
+    transform: translateX(320%) skewX(-24deg);
+  }
+}
+
+.hawk-btn-primary:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* ── 6. AI Progress Bar Sheen (.fx-ai-progress-bar) ──────────────────────── */
+@keyframes hawk-progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.fx-ai-progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-ai-progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  will-change: transform;
+  animation: hawk-progress-sweep 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ── 7. Xiaohuo Lake Film Grain & Night Lamp Breath ──────────────────────── */
+.fx-lake-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--fx-grain-opacity, 0);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes lakeLampBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+    transform-origin: center;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+    transform-origin: center;
+  }
+}
+
+[data-theme="xiaohuo-night"] .fx-lake-lamp-dot {
+  animation: lakeLampBreath 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ── Accessibility & Touch Guards ────────────────────────────────────────── */
+@media (hover: none) {
+  .hawk-btn-primary:hover::after,
+  .fx-corner-ticks:hover .fx-tick {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-beam-rail-line::after,
+  .fx-hud-reticle,
+  .fx-hud-diamond,
+  .fx-ai-progress-bar::after,
+  [data-theme="xiaohuo-night"] .fx-lake-lamp-dot {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .fx-beam-rail-line::after,
+  .fx-ai-progress-bar::after,
+  .hawk-btn-primary::after {
+    display: none !important;
+  }
+
+  .fx-tick,
+  .hawk-btn-primary {
+    transition: none !important;
+    transform: none !important;
+  }
+}

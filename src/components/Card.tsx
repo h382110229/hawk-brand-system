@@ -18,6 +18,12 @@ export interface CardProps extends React.HTMLAttributes<HTMLElement> {
   surface?: CardSurface;
   /** Optional 60fps pointer-tracked micro-FX. */
   fx?: CardFx;
+  /** Enable liquid-chrome top sweep rail (.fx-beam-rail). */
+  beam?: boolean;
+  /** Enable precision corner L-ticks (.fx-corner-ticks). */
+  cornerTicks?: boolean;
+  /** Trigger a one-shot transient beam sweep pulse. */
+  beamPulse?: boolean;
   /** Card header content. Rendered above children with separator. */
   header?: React.ReactNode;
   /** Card footer content. Rendered below children with separator. */
@@ -64,13 +70,6 @@ const fxStyles: Record<CardFx, string | undefined> = {
  *
  * Renders a semantic `<article>` container with optional header, content,
  * and footer sections. Built entirely on HAWK design tokens.
- *
- * - `variant` controls visual depth (shadow vs border)
- * - `padding` controls internal spacing
- * - `surface` controls semantic surface hierarchy
- * - `fx` controls optional 60fps pointer-tracked micro-FX
- * - `header` and `footer` are optional composition slots
- * - `className` applies to the outer `<article>` element
  */
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   {
@@ -78,6 +77,9 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
     padding = "lg",
     surface = "default",
     fx = "none",
+    beam = false,
+    cornerTicks = false,
+    beamPulse = false,
     header,
     footer,
     className,
@@ -105,6 +107,8 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
     <article
       ref={mergedRef}
       aria-label={ariaLabel}
+      data-hawk-card="true"
+      data-beam-pulse={beamPulse ? "true" : undefined}
       className={cn(
         // Base
         "rounded-[var(--radius-lg)]",
@@ -114,11 +118,24 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
         variantStyles[variant],
         // Optional Mouse FX
         fxStyles[fx],
+        // Optional v0.7.0 precision motion primitives
+        beam && "fx-beam-rail",
+        cornerTicks && "fx-corner-ticks",
         // Custom className
         className
       )}
       {...rest}
     >
+      {beam && <span aria-hidden="true" className="fx-beam-rail-line" />}
+      {cornerTicks && (
+        <>
+          <span aria-hidden="true" className="fx-tick fx-tick-tl" />
+          <span aria-hidden="true" className="fx-tick fx-tick-tr" />
+          <span aria-hidden="true" className="fx-tick fx-tick-bl" />
+          <span aria-hidden="true" className="fx-tick fx-tick-br" />
+        </>
+      )}
+
       {/* Header */}
       {header && (
         <header

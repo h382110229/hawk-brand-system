@@ -144,6 +144,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
               <div
                 className={cn(
                   "h-full rounded-[var(--radius-full)] transition-[width] duration-[var(--motion-duration-normal)] ease-[var(--motion-easing-default)] motion-reduce:transition-none",
+                  status === "running" && "fx-ai-progress-bar",
                   statusAccentClasses[status]
                 )}
                 style={{ width: `${clampedProgress}%` }}

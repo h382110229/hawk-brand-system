@@ -26,7 +26,7 @@ const variantClasses: Record<BadgeVariant, string> = {
   default: cn(
     "bg-[var(--color-background-tertiary)]",
     "border-[var(--color-border-default)]",
-    "text-[var(--color-text-secondary)]"
+    "text-hawk-text-secondary"
   ),
   brand: cn(
     "bg-[color-mix(in_srgb,var(--color-brand-primary)_12%,transparent)]",
@@ -36,22 +36,22 @@ const variantClasses: Record<BadgeVariant, string> = {
   success: cn(
     "bg-[color-mix(in_srgb,var(--color-semantic-success)_12%,transparent)]",
     "border-[color-mix(in_srgb,var(--color-semantic-success)_28%,transparent)]",
-    "text-[var(--color-semantic-success)]"
+    "text-hawk-semantic-success"
   ),
   warning: cn(
     "bg-[color-mix(in_srgb,var(--color-semantic-warning)_12%,transparent)]",
     "border-[color-mix(in_srgb,var(--color-semantic-warning)_28%,transparent)]",
-    "text-[var(--color-text-primary)]"
+    "text-hawk-text-primary"
   ),
   error: cn(
     "bg-[color-mix(in_srgb,var(--color-semantic-error)_12%,transparent)]",
     "border-[color-mix(in_srgb,var(--color-semantic-error)_28%,transparent)]",
-    "text-[var(--color-semantic-error)]"
+    "text-hawk-semantic-error"
   ),
   info: cn(
     "bg-[color-mix(in_srgb,var(--color-semantic-info)_12%,transparent)]",
     "border-[color-mix(in_srgb,var(--color-semantic-info)_28%,transparent)]",
-    "text-[var(--color-semantic-info)]"
+    "text-hawk-semantic-info"
   ),
 };
 

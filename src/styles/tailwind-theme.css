@@ -34,6 +34,12 @@
   --color-hawk-chart-5: var(--color-chart-5);
   --color-hawk-chart-6: var(--color-chart-6);
 
+  /* Theme-adaptive H Badge Tokens */
+  --color-hawk-brand-badge-bg: var(--brand-badge-bg);
+  --color-hawk-brand-badge-fg: var(--brand-badge-fg);
+  --color-hawk-brand-badge-border: var(--brand-badge-border);
+  --color-hawk-brand-badge-dot: var(--brand-badge-dot);
+
   /* Theme-aware Shadows */
   --shadow-hawk-sm: var(--shadow-sm);
   --shadow-hawk-md: var(--shadow-md);

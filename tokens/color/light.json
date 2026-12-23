@@ -181,6 +181,59 @@
         "$type": "color",
         "$description": "图表序列 6 — Violet"
       }
+    },
+    "brandBadge": {
+      "bg": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "H 徽章底色 — 延续经典黑金锚点"
+      },
+      "fg": {
+        "$value": "#D4AF37",
+        "$type": "color",
+        "$description": "H 徽章字形颜色 — Hawk Gold"
+      },
+      "border": {
+        "$value": "rgba(154, 107, 31, 0.42)",
+        "$type": "color",
+        "$description": "H 徽章边框 — 深青铜金"
+      },
+      "dot": {
+        "$value": "#0F766E",
+        "$type": "color",
+        "$description": "H 徽章右下角点缀 — 深湖青"
+      }
+    }
+  },
+  "theme": {
+    "fx": {
+      "spotlight": {
+        "$value": "rgba(154, 107, 31, 0.10)",
+        "$type": "color",
+        "$description": "Mouse FX 聚光灯主色"
+      },
+      "beam": {
+        "$value": "rgba(154, 107, 31, 0.45)",
+        "$type": "color",
+        "$description": "顶部扫光轨主色"
+      },
+      "grid": {
+        "$value": "rgba(154, 107, 31, 0.06)",
+        "$type": "color",
+        "$description": "极细坐标网格线颜色"
+      },
+      "grainOpacity": {
+        "$value": "0",
+        "$type": "number",
+        "$description": "胶片颗粒透明度"
+      }
+    },
+    "radius": {
+      "card": {
+        "$value": "16px",
+        "$type": "dimension",
+        "$description": "主题专属卡片圆角"
+      }
     }
   }
 }

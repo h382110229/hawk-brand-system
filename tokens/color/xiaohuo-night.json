@@ -1,0 +1,236 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "HAWK Design System — Xiaohuo Night Lake",
+  "mode": "xiaohuo-night",
+  "color": {
+    "brand": {
+      "primary": {
+        "$value": "#9FB8AD",
+        "$type": "color",
+        "$description": "水滴浅青 — 小霍夜湖主品牌强调色"
+      },
+      "primary-light": {
+        "$value": "#BDD1C8",
+        "$type": "color",
+        "$description": "Hover / 薄雾浅青"
+      },
+      "primary-dark": {
+        "$value": "#7F9B8F",
+        "$type": "color",
+        "$description": "按下 / 苔青"
+      }
+    },
+    "background": {
+      "primary": {
+        "$value": "#101A1B",
+        "$type": "color",
+        "$description": "深松湖夜主画布"
+      },
+      "secondary": {
+        "$value": "#172425",
+        "$type": "color",
+        "$description": "夜湖卡片背景"
+      },
+      "tertiary": {
+        "$value": "#1F3032",
+        "$type": "color",
+        "$description": "次级湖夜表面"
+      }
+    },
+    "surface": {
+      "elevated": {
+        "$value": "#1A282A",
+        "$type": "color",
+        "$description": "微抬升面板背景"
+      },
+      "overlay": {
+        "$value": "#213335",
+        "$type": "color",
+        "$description": "抽屉 / 弹出层背景"
+      },
+      "input": {
+        "$value": "#131F20",
+        "$type": "color",
+        "$description": "输入框内嵌背景"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "#F2EFE8",
+        "$type": "color",
+        "$description": "主文字 — 暖月白"
+      },
+      "reading": {
+        "$value": "#D2DBD6",
+        "$type": "color",
+        "$description": "夜间长文阅读正文"
+      },
+      "brand": {
+        "$value": "#9FB8AD",
+        "$type": "color",
+        "$description": "品牌强调文字 — 水滴浅青"
+      },
+      "secondary": {
+        "$value": "#96ABA6",
+        "$type": "color",
+        "$description": "次要文字 — 雾青灰"
+      },
+      "disabled": {
+        "$value": "#5D726E",
+        "$type": "color",
+        "$description": "禁用状态文字"
+      },
+      "on-primary": {
+        "$value": "#101A1B",
+        "$type": "color",
+        "$description": "主按钮文字 — 深松湖夜底在浅青按钮上"
+      },
+      "error": {
+        "$value": "#F08080",
+        "$type": "color",
+        "$description": "错误状态文字"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "#283D3F",
+        "$type": "color",
+        "$description": "默认夜湖边框"
+      },
+      "subtle": {
+        "$value": "#1E2E30",
+        "$type": "color",
+        "$description": "极细分割线"
+      },
+      "input": {
+        "$value": "#30474A",
+        "$type": "color",
+        "$description": "表单输入控件边框"
+      },
+      "focus": {
+        "$value": "#9FB8AD",
+        "$type": "color",
+        "$description": "聚焦状态边框"
+      }
+    },
+    "semantic": {
+      "success": {
+        "$value": "#68B684",
+        "$type": "color",
+        "$description": "成功状态"
+      },
+      "warning": {
+        "$value": "#E3B23C",
+        "$type": "color",
+        "$description": "警告状态 — 银杏黄"
+      },
+      "error": {
+        "$value": "#F08080",
+        "$type": "color",
+        "$description": "错误状态"
+      },
+      "info": {
+        "$value": "#9FB8AD",
+        "$type": "color",
+        "$description": "信息状态 — 水滴浅青"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "#9FB8AD",
+        "$type": "color",
+        "$description": "图表序列 1 — Water Drop Cyan"
+      },
+      "2": {
+        "$value": "#E3B23C",
+        "$type": "color",
+        "$description": "图表序列 2 — Ginkgo Lamp"
+      },
+      "3": {
+        "$value": "#688F84",
+        "$type": "color",
+        "$description": "图表序列 3 — Sage"
+      },
+      "4": {
+        "$value": "#76A5AF",
+        "$type": "color",
+        "$description": "图表序列 4 — Lake Mist"
+      },
+      "5": {
+        "$value": "#D98A6C",
+        "$type": "color",
+        "$description": "图表序列 5 — Warm Clay"
+      },
+      "6": {
+        "$value": "#A8B899",
+        "$type": "color",
+        "$description": "图表序列 6 — Lichen"
+      }
+    },
+    "brandBadge": {
+      "bg": {
+        "$value": "#172425",
+        "$type": "color",
+        "$description": "H 徽章底色 — 深松湖夜"
+      },
+      "fg": {
+        "$value": "#9FB8AD",
+        "$type": "color",
+        "$description": "H 徽章字形颜色 — 水滴浅青"
+      },
+      "border": {
+        "$value": "rgba(159, 184, 173, 0.34)",
+        "$type": "color",
+        "$description": "H 徽章边框 — 浅青柔边"
+      },
+      "dot": {
+        "$value": "#E3B23C",
+        "$type": "color",
+        "$description": "H 徽章右下角点缀 — 街角暖灯银杏点"
+      }
+    }
+  },
+  "theme": {
+    "fx": {
+      "spotlight": {
+        "$value": "rgba(159, 184, 173, 0.11)",
+        "$type": "color",
+        "$description": "Mouse FX 聚光灯主色"
+      },
+      "beam": {
+        "$value": "rgba(227, 178, 60, 0.45)",
+        "$type": "color",
+        "$description": "夜湖暖灯扫光色"
+      },
+      "grid": {
+        "$value": "rgba(159, 184, 173, 0.05)",
+        "$type": "color",
+        "$description": "极细坐标网格线"
+      },
+      "grainOpacity": {
+        "$value": "0.035",
+        "$type": "number",
+        "$description": "胶片微颗粒透明度"
+      }
+    },
+    "radius": {
+      "card": {
+        "$value": "18px",
+        "$type": "dimension",
+        "$description": "小霍有机大圆角"
+      }
+    },
+    "font": {
+      "heading": {
+        "$value": "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif",
+        "$type": "fontFamily",
+        "$description": "小霍夜湖衬线标题字体"
+      },
+      "body": {
+        "$value": "'Inter', 'Noto Sans SC', sans-serif",
+        "$type": "fontFamily",
+        "$description": "小霍夜湖正文字体"
+      }
+    }
+  }
+}

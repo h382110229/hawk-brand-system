@@ -21,6 +21,7 @@ export interface ButtonProps
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: cn(
+    "hawk-btn-primary",
     "bg-[var(--color-brand-primary)]",
     "border-transparent",
     "hover:bg-[var(--color-brand-primary-dark)]",
@@ -28,7 +29,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   ),
   secondary: cn(
     "bg-[var(--color-background-tertiary)]",
-    "text-[var(--color-text-primary)]",
+    "text-hawk-text-primary",
     "border-[var(--color-border-default)]",
     "hover:bg-[var(--color-background-secondary)]",
     "active:bg-[var(--color-background-secondary)]"
@@ -38,13 +39,13 @@ const variantStyles: Record<ButtonVariant, string> = {
     "text-hawk-text-brand",
     "border-[var(--color-brand-primary)]",
     "hover:bg-[var(--color-brand-primary)]",
-    "hover:text-[var(--color-text-on-primary)]",
+    "hover:text-hawk-text-on-primary",
     "active:bg-[var(--color-brand-primary-dark)]",
-    "active:text-[var(--color-text-on-primary)]"
+    "active:text-hawk-text-on-primary"
   ),
   ghost: cn(
     "bg-transparent",
-    "text-[var(--color-text-primary)]",
+    "text-hawk-text-primary",
     "border-transparent",
     "hover:bg-[var(--color-background-tertiary)]",
     "active:bg-[var(--color-background-tertiary)]"
