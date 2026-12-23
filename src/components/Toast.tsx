@@ -1,6 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
+import { cn } from "@/lib/cn";
 
 export type ToastStatus = "running" | "success" | "warning" | "error";
 export type ToastPosition = "inline" | "bottom-right";
@@ -22,10 +23,6 @@ export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
   position?: ToastPosition;
 }
 
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
-}
-
 const statusAccentClasses: Record<ToastStatus, string> = {
   running: "bg-[var(--color-brand-primary)]",
   success: "bg-[var(--color-semantic-success)]",
@@ -38,6 +35,39 @@ const statusAccentClasses: Record<ToastStatus, string> = {
  *
  * Non-blocking status notification with optional progress bar and dismiss action.
  */
+export type ToastContainerProps = React.HTMLAttributes<HTMLDivElement>;
+
+/**
+ * Fixed stacking container for floating toasts.
+ *
+ * Uses `flex-col-reverse` so the newest toast (rendered last) appears at the
+ * bottom of the stack. The container ignores pointer events while each toast
+ * wrapper re-enables them, keeping the empty area click-through.
+ */
+export const ToastContainer = forwardRef<
+  HTMLDivElement,
+  ToastContainerProps
+>(function ToastContainer({ className, children, ...rest }, ref) {
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "fixed bottom-[var(--spacing-6)] right-[var(--spacing-6)] z-50",
+        "flex flex-col-reverse gap-[var(--spacing-3)]",
+        "max-w-[420px] w-full pointer-events-none",
+        className
+      )}
+      {...rest}
+    >
+      {React.Children.toArray(children).map((child, index) => (
+        <div key={index} className="pointer-events-auto w-full">
+          {child}
+        </div>
+      ))}
+    </div>
+  );
+});
+
 export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   {
     open = true,
@@ -114,6 +144,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
               <div
                 className={cn(
                   "h-full rounded-[var(--radius-full)] transition-[width] duration-[var(--motion-duration-normal)] ease-[var(--motion-easing-default)] motion-reduce:transition-none",
+                  status === "running" && "fx-ai-progress-bar",
                   statusAccentClasses[status]
                 )}
                 style={{ width: `${clampedProgress}%` }}

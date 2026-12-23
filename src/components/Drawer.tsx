@@ -1,6 +1,14 @@
 "use client";
 
-import React, { forwardRef, useEffect, useId } from "react";
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+} from "react";
+import { useDialogA11y } from "@/hooks/useDialogA11y";
+import { cn } from "@/lib/cn";
 
 export interface DrawerProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
@@ -16,10 +24,6 @@ export interface DrawerProps
   footer?: React.ReactNode;
   /** Drawer body content. */
   children?: React.ReactNode;
-}
-
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
 }
 
 /**
@@ -44,6 +48,21 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
 ) {
   const titleId = useId();
   const descriptionId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useDialogA11y(open, panelRef);
+
+  const setPanelRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      panelRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref]
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -77,7 +96,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
 
       {/* Adaptive Panel */}
       <div
-        ref={ref}
+        ref={setPanelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}

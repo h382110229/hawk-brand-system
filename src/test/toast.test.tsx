@@ -1,7 +1,11 @@
 import React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Toast, type ToastStatus } from "@/components/Toast";
+import {
+  Toast,
+  ToastContainer,
+  type ToastStatus,
+} from "@/components/Toast";
 
 describe("Toast", () => {
   it("renders with role=status and aria-live=polite", () => {
@@ -49,5 +53,28 @@ describe("Toast", () => {
     expect(dismissBtn.className).toContain("min-h-[44px]");
     fireEvent.click(dismissBtn);
     expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it("ToastContainer stacks toasts in a fixed, click-through container", () => {
+    render(
+      <ToastContainer data-testid="toast-container">
+        <Toast title="First job" status="running" />
+        <Toast title="Second job" status="success" />
+      </ToastContainer>
+    );
+
+    const container = screen.getByTestId("toast-container");
+    expect(container).toHaveClass("fixed");
+    expect(container).toHaveClass("bottom-[var(--spacing-6)]");
+    expect(container).toHaveClass("right-[var(--spacing-6)]");
+    expect(container).toHaveClass("flex-col-reverse");
+    expect(container).toHaveClass("max-w-[420px]");
+    expect(container).toHaveClass("pointer-events-none");
+
+    const toasts = screen.getAllByRole("status");
+    expect(toasts).toHaveLength(2);
+    for (const toast of toasts) {
+      expect(toast.parentElement).toHaveClass("pointer-events-auto");
+    }
   });
 });

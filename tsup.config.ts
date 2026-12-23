@@ -25,6 +25,7 @@ export default defineConfig({
       "generated-tokens.css",
       "tailwind-theme.css",
       "mouse-fx.css",
+      "theme-fx.css",
     ];
     for (const file of styleFiles) {
       fs.copyFileSync(

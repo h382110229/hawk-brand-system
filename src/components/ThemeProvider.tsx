@@ -1,12 +1,19 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { type Theme, getTheme, setTheme, applyTheme } from "@/lib/tokens";
+import {
+  type HawkTheme,
+  type Theme,
+  getTheme,
+  setTheme,
+  applyTheme,
+  resolveTheme,
+} from "@/lib/tokens";
 
 interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  resolved: "light" | "dark";
+  resolved: HawkTheme;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -21,7 +28,7 @@ export function useTheme() {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("light");
+  const [resolved, setResolved] = useState<HawkTheme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -31,9 +38,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const updateResolved = () => {
-      const t = getTheme();
-      const r = t === "system" ? (mq.matches ? "dark" : "light") : t;
-      setResolved(r);
+      const current = getTheme();
+      setResolved(resolveTheme(current));
     };
     updateResolved();
     mq.addEventListener("change", updateResolved);
@@ -45,8 +51,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const handleSetTheme = (t: Theme) => {
     setTheme(t);
     setThemeState(t);
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setResolved(t === "system" ? (mq.matches ? "dark" : "light") : t);
+    setResolved(resolveTheme(t));
   };
 
   if (!mounted) {

@@ -1,0 +1,236 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "HAWK Design System — Xiaohuo Lake Film",
+  "mode": "xiaohuo",
+  "color": {
+    "brand": {
+      "primary": {
+        "$value": "#2F4F4F",
+        "$type": "color",
+        "$description": "深湖影蓝绿 — 小霍主品牌强调色"
+      },
+      "primary-light": {
+        "$value": "#446B6B",
+        "$type": "color",
+        "$description": "Hover / 浅湖影"
+      },
+      "primary-dark": {
+        "$value": "#213838",
+        "$type": "color",
+        "$description": "按下 / 深松湖"
+      }
+    },
+    "background": {
+      "primary": {
+        "$value": "#EFECE4",
+        "$type": "color",
+        "$description": "胶片暖纸画布"
+      },
+      "secondary": {
+        "$value": "#F8F6F0",
+        "$type": "color",
+        "$description": "素纸卡片背景"
+      },
+      "tertiary": {
+        "$value": "#E4E1D6",
+        "$type": "color",
+        "$description": "浅苔纸次表面"
+      }
+    },
+    "surface": {
+      "elevated": {
+        "$value": "#FAF8F3",
+        "$type": "color",
+        "$description": "微抬升纸面"
+      },
+      "overlay": {
+        "$value": "#FCFBF7",
+        "$type": "color",
+        "$description": "抽屉 / 弹出层背景"
+      },
+      "input": {
+        "$value": "#FAF8F3",
+        "$type": "color",
+        "$description": "输入框背景"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "#1F3333",
+        "$type": "color",
+        "$description": "主文字 — 深湖墨"
+      },
+      "reading": {
+        "$value": "#324442",
+        "$type": "color",
+        "$description": "长文阅读正文"
+      },
+      "brand": {
+        "$value": "#2F4F4F",
+        "$type": "color",
+        "$description": "品牌强调文字"
+      },
+      "secondary": {
+        "$value": "#4D605D",
+        "$type": "color",
+        "$description": "次要文字 — 苔灰绿（满足 AA）"
+      },
+      "disabled": {
+        "$value": "#849491",
+        "$type": "color",
+        "$description": "禁用状态文字"
+      },
+      "on-primary": {
+        "$value": "#F8F6F0",
+        "$type": "color",
+        "$description": "主按钮文字 — 暖白在深湖影底上"
+      },
+      "error": {
+        "$value": "#B5383B",
+        "$type": "color",
+        "$description": "错误状态文字"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "#D6D2C4",
+        "$type": "color",
+        "$description": "默认纸边"
+      },
+      "subtle": {
+        "$value": "#E3DFD3",
+        "$type": "color",
+        "$description": "极细分割线"
+      },
+      "input": {
+        "$value": "#C9C4B4",
+        "$type": "color",
+        "$description": "表单输入控件边框"
+      },
+      "focus": {
+        "$value": "#2F4F4F",
+        "$type": "color",
+        "$description": "聚焦状态边框"
+      }
+    },
+    "semantic": {
+      "success": {
+        "$value": "#2D6A4F",
+        "$type": "color",
+        "$description": "成功状态"
+      },
+      "warning": {
+        "$value": "#9A6B16",
+        "$type": "color",
+        "$description": "警告状态"
+      },
+      "error": {
+        "$value": "#B5383B",
+        "$type": "color",
+        "$description": "错误状态"
+      },
+      "info": {
+        "$value": "#2F4F4F",
+        "$type": "color",
+        "$description": "信息状态 — 深湖影"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "#2F4F4F",
+        "$type": "color",
+        "$description": "图表序列 1 — Deep Lake"
+      },
+      "2": {
+        "$value": "#688F84",
+        "$type": "color",
+        "$description": "图表序列 2 — Mist Sage"
+      },
+      "3": {
+        "$value": "#E3B23C",
+        "$type": "color",
+        "$description": "图表序列 3 — Ginkgo Accent"
+      },
+      "4": {
+        "$value": "#4A7C75",
+        "$type": "color",
+        "$description": "图表序列 4 — Reed Teal"
+      },
+      "5": {
+        "$value": "#B5383B",
+        "$type": "color",
+        "$description": "图表序列 5 — Vermilion"
+      },
+      "6": {
+        "$value": "#7D8F69",
+        "$type": "color",
+        "$description": "图表序列 6 — Moss"
+      }
+    },
+    "brandBadge": {
+      "bg": {
+        "$value": "#2F4F4F",
+        "$type": "color",
+        "$description": "H 徽章底色 — 深湖影"
+      },
+      "fg": {
+        "$value": "#F8F6F0",
+        "$type": "color",
+        "$description": "H 徽章字形颜色 — 暖纸白"
+      },
+      "border": {
+        "$value": "rgba(47, 79, 79, 0.35)",
+        "$type": "color",
+        "$description": "H 徽章边框 — 深湖影透明边"
+      },
+      "dot": {
+        "$value": "#E3B23C",
+        "$type": "color",
+        "$description": "H 徽章右下角点缀 — 银杏微光"
+      }
+    }
+  },
+  "theme": {
+    "fx": {
+      "spotlight": {
+        "$value": "rgba(47, 79, 79, 0.09)",
+        "$type": "color",
+        "$description": "Mouse FX 聚光灯主色"
+      },
+      "beam": {
+        "$value": "rgba(104, 143, 132, 0.45)",
+        "$type": "color",
+        "$description": "柔和湖影扫光色"
+      },
+      "grid": {
+        "$value": "rgba(47, 79, 79, 0.05)",
+        "$type": "color",
+        "$description": "极细坐标网格线"
+      },
+      "grainOpacity": {
+        "$value": "0.035",
+        "$type": "number",
+        "$description": "胶片暖纸微颗粒透明度"
+      }
+    },
+    "radius": {
+      "card": {
+        "$value": "18px",
+        "$type": "dimension",
+        "$description": "小霍有机大圆角"
+      }
+    },
+    "font": {
+      "heading": {
+        "$value": "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif",
+        "$type": "fontFamily",
+        "$description": "小霍衬线标题字体"
+      },
+      "body": {
+        "$value": "'Inter', 'Noto Sans SC', sans-serif",
+        "$type": "fontFamily",
+        "$description": "小霍正文字体"
+      }
+    }
+  }
+}

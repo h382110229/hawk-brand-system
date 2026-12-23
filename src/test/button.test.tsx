@@ -81,6 +81,16 @@ describe("Button", () => {
       const btn = screen.getByRole("button");
       expect(btn.className).toContain("bg-transparent");
     });
+
+    it("renders destructive variant", () => {
+      render(<Button variant="destructive">Delete</Button>);
+      const btn = screen.getByRole("button");
+      expect(btn.className).toContain("bg-[var(--color-semantic-error)]");
+      expect(btn.className).toContain("text-white");
+      expect(btn.className).toContain("border-transparent");
+      expect(btn.className).toContain("hover:opacity-90");
+      expect(btn.className).toContain("active:opacity-80");
+    });
   });
 
   // ── Sizes ──────────────────────────────────────────────────

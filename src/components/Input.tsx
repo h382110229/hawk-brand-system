@@ -1,6 +1,7 @@
 "use client";
 
 import React, { forwardRef, useId } from "react";
+import { cn } from "@/lib/cn";
 
 type InputSize = "sm" | "md" | "lg";
 
@@ -11,11 +12,6 @@ export interface InputProps
   error?: string;
   size?: InputSize;
   fullWidth?: boolean;
-}
-
-/** Merge class names, filtering falsy values */
-function cn(...classes: (string | undefined | false)[]): string {
-  return classes.filter(Boolean).join(" ");
 }
 
 const sizeStyles: Record<InputSize, { input: string; label: string }> = {
@@ -141,7 +137,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             "duration-[var(--motion-duration-fast)]",
             "ease-[var(--motion-easing-default)]",
             // Background
-            "bg-[var(--color-background-primary)]",
+            "bg-[var(--color-surface-input)]",
             // Text
             "text-[var(--color-text-primary)]",
             // Placeholder
@@ -149,7 +145,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             // Border
             error
               ? "border-[var(--color-semantic-error)]"
-              : "border-[var(--color-border-default)]",
+              : "border-[var(--color-border-input)]",
             // Hover (non-error, non-disabled)
             !error &&
               !disabled &&

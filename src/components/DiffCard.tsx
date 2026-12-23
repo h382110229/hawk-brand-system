@@ -2,6 +2,8 @@
 
 import React, { forwardRef } from "react";
 import { Badge } from "./Badge";
+import { Button } from "./Button";
+import { cn } from "@/lib/cn";
 
 export type DiffLineType = "added" | "removed" | "context";
 export type DiffStatus = "pending" | "accepted" | "rejected";
@@ -25,10 +27,6 @@ export interface DiffCardProps extends React.HTMLAttributes<HTMLElement> {
   onAccept?: () => void;
   /** Callback invoked when Reject is clicked. */
   onReject?: () => void;
-}
-
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
 }
 
 const lineTypeClasses: Record<DiffLineType, string> = {
@@ -144,38 +142,14 @@ export const DiffCard = forwardRef<HTMLElement, DiffCardProps>(
         {(onAccept || onReject) && (
           <footer className="flex flex-wrap items-center justify-end gap-[var(--spacing-3)] px-[var(--spacing-4)] py-[var(--spacing-3)] border-t border-[var(--color-border-default)]">
             {onReject && (
-              <button
-                type="button"
-                onClick={onReject}
-                className={cn(
-                  "min-h-[44px] px-[var(--spacing-4)] rounded-[var(--radius-md)]",
-                  "border border-[var(--color-border-default)]",
-                  "bg-[var(--color-background-tertiary)] text-[var(--color-text-primary)]",
-                  "text-[var(--font-size-sm)] font-[var(--font-weight-medium)]",
-                  "hover:bg-[var(--color-surface-overlay)]",
-                  "transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-default)]",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-border-focus)]"
-                )}
-              >
+              <Button variant="secondary" size="sm" onClick={onReject}>
                 Reject
-              </button>
+              </Button>
             )}
             {onAccept && (
-              <button
-                type="button"
-                onClick={onAccept}
-                className={cn(
-                  "min-h-[44px] px-[var(--spacing-4)] rounded-[var(--radius-md)]",
-                  "border border-transparent",
-                  "bg-[var(--color-brand-primary)] text-[var(--color-text-on-primary)]",
-                  "text-[var(--font-size-sm)] font-[var(--font-weight-semibold)]",
-                  "hover:bg-[var(--color-brand-primary-dark)]",
-                  "transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-default)]",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-border-focus)]"
-                )}
-              >
+              <Button variant="primary" size="sm" onClick={onAccept}>
                 Accept
-              </button>
+              </Button>
             )}
           </footer>
         )}

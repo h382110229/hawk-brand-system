@@ -63,14 +63,21 @@ function findTodoValues(obj: TokenGroup, p = ""): string[] {
   return errors;
 }
 
-function checkColors(obj: TokenGroup): void {
+function checkColors(obj: TokenGroup, parentKey = ""): void {
   const hex = /^#[0-9A-Fa-f]{6}$/;
-  for (const [, value] of Object.entries(obj)) {
+  const rgba = /^rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\)$/;
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = parentKey ? `${parentKey}.${key}` : key;
     if (typeof value === "object" && value !== null) {
       if ("$value" in value && (value as TokenValue).$type === "color") {
-        expect(String((value as TokenValue).$value)).toMatch(hex);
+        const val = String((value as TokenValue).$value);
+        if (fullKey.includes("brandBadge.border")) {
+          expect(val).toMatch(rgba);
+        } else {
+          expect(val).toMatch(hex);
+        }
       } else if (!("$value" in value)) {
-        checkColors(value as TokenGroup);
+        checkColors(value as TokenGroup, fullKey);
       }
     }
   }
@@ -80,6 +87,10 @@ describe("Token validation", () => {
   const files = [
     "color/dark.json",
     "color/light.json",
+    "color/jihuo.json",
+    "color/jihuo-dark.json",
+    "color/xiaohuo.json",
+    "color/xiaohuo-night.json",
     "typography.json",
     "spacing.json",
     "radius.json",
@@ -211,7 +222,7 @@ describe("CSS variable namespacing", () => {
       "color-", "font-family-", "font-size-", "font-weight-",
       "line-height-", "letter-spacing-", "spacing-", "radius-",
       "motion-duration-", "motion-easing-", "elevation-", "breakpoint-",
-      "layout-", "shadow-",
+      "layout-", "shadow-", "brand-badge-", "fx-", "theme-",
     ];
     const unnamespaced: string[] = [];
     let match;
@@ -282,6 +293,19 @@ describe("CSS variable namespacing", () => {
     expect(contrastRatio(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("dark text.error meets WCAG AA on dark primary, secondary, and tertiary backgrounds", () => {
+    const dark = readJson("color/dark.json").color as Record<
+      string,
+      Record<string, TokenValue>
+    >;
+    const errorText = String(dark.text.error.$value);
+
+    for (const surface of ["primary", "secondary", "tertiary"] as const) {
+      const background = String(dark.background[surface].$value);
+      expect(contrastRatio(errorText, background)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("dark theme shadows include 1px top specular inner highlight without backdrop-filter", () => {
     const elevation = readJson("elevation.json") as {
       shadow: { dark: Record<string, TokenValue> };
@@ -308,8 +332,8 @@ describe("CSS variable namespacing", () => {
     expect(fs.existsSync(tailwindThemePath)).toBe(true);
 
     const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf-8"));
-    expect(bundle.$version).toBe("0.7.0");
-    expect(bundle.$metadata.version).toBe("0.7.0");
+    expect(bundle.$version).toBe("0.8.0");
+    expect(bundle.$metadata.version).toBe("0.8.0");
     expect(bundle.$metadata.protectedBrandColors.light).toEqual({
       primary: "#9A6B1F",
       background: "#FAFAF8",

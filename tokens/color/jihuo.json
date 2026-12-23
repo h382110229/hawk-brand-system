@@ -1,0 +1,236 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "HAWK Design System — Jihuo Light (Pure Achromatic Titanium Lab)",
+  "mode": "jihuo",
+  "color": {
+    "brand": {
+      "primary": {
+        "$value": "#18181B",
+        "$type": "color",
+        "$description": "极霍曜石黑 — 纯中性无彩色主强调"
+      },
+      "primary-light": {
+        "$value": "#3F3F46",
+        "$type": "color",
+        "$description": "Hover / 钛灰高亮"
+      },
+      "primary-dark": {
+        "$value": "#09090B",
+        "$type": "color",
+        "$description": "按下 / 深曜石"
+      }
+    },
+    "background": {
+      "primary": {
+        "$value": "#F8F8F8",
+        "$type": "color",
+        "$description": "纯冷白实验画布"
+      },
+      "secondary": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "纯白精密卡片"
+      },
+      "tertiary": {
+        "$value": "#EFEFF1",
+        "$type": "color",
+        "$description": "中性钛灰次表面"
+      }
+    },
+    "surface": {
+      "elevated": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "微抬升面板背景"
+      },
+      "overlay": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "抽屉 / 弹出层背景"
+      },
+      "input": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "输入框背景"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "#111113",
+        "$type": "color",
+        "$description": "主文字 — 极黑无蓝倾向"
+      },
+      "reading": {
+        "$value": "#27272A",
+        "$type": "color",
+        "$description": "长文阅读正文"
+      },
+      "brand": {
+        "$value": "#18181B",
+        "$type": "color",
+        "$description": "品牌强调文字"
+      },
+      "secondary": {
+        "$value": "#52525B",
+        "$type": "color",
+        "$description": "次要文字 — 纯中性灰"
+      },
+      "disabled": {
+        "$value": "#8E8E93",
+        "$type": "color",
+        "$description": "禁用状态文字"
+      },
+      "on-primary": {
+        "$value": "#FAFAFA",
+        "$type": "color",
+        "$description": "主按钮文字"
+      },
+      "error": {
+        "$value": "#B91C1C",
+        "$type": "color",
+        "$description": "错误状态文字"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "#D4D4D8",
+        "$type": "color",
+        "$description": "拉丝钛银边框"
+      },
+      "subtle": {
+        "$value": "#E4E4E7",
+        "$type": "color",
+        "$description": "极细分割线"
+      },
+      "input": {
+        "$value": "#C7C7CC",
+        "$type": "color",
+        "$description": "表单输入控件边框"
+      },
+      "focus": {
+        "$value": "#18181B",
+        "$type": "color",
+        "$description": "聚焦状态边框"
+      }
+    },
+    "semantic": {
+      "success": {
+        "$value": "#166534",
+        "$type": "color",
+        "$description": "成功状态"
+      },
+      "warning": {
+        "$value": "#92400E",
+        "$type": "color",
+        "$description": "警告状态"
+      },
+      "error": {
+        "$value": "#B91C1C",
+        "$type": "color",
+        "$description": "错误状态"
+      },
+      "info": {
+        "$value": "#3F3F46",
+        "$type": "color",
+        "$description": "信息状态 — 纯中性石墨灰（零蓝色）"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "#18181B",
+        "$type": "color",
+        "$description": "图表序列 1 — Obsidian"
+      },
+      "2": {
+        "$value": "#52525B",
+        "$type": "color",
+        "$description": "图表序列 2 — Titanium"
+      },
+      "3": {
+        "$value": "#71717A",
+        "$type": "color",
+        "$description": "图表序列 3 — Brushed Zinc"
+      },
+      "4": {
+        "$value": "#A1A1AA",
+        "$type": "color",
+        "$description": "图表序列 4 — Satin Silver"
+      },
+      "5": {
+        "$value": "#27272A",
+        "$type": "color",
+        "$description": "图表序列 5 — Carbon"
+      },
+      "6": {
+        "$value": "#3F3F46",
+        "$type": "color",
+        "$description": "图表序列 6 — Graphite"
+      }
+    },
+    "brandBadge": {
+      "bg": {
+        "$value": "#111113",
+        "$type": "color",
+        "$description": "H 徽章底色 — 纯中性曜石"
+      },
+      "fg": {
+        "$value": "#F8F8F8",
+        "$type": "color",
+        "$description": "H 徽章字形颜色 — 纯冷白"
+      },
+      "border": {
+        "$value": "#D4D4D8",
+        "$type": "color",
+        "$description": "H 徽章边框 — 拉丝钛银"
+      },
+      "dot": {
+        "$value": "#A1A1AA",
+        "$type": "color",
+        "$description": "H 徽章右下角点缀 — 钛银点"
+      }
+    }
+  },
+  "theme": {
+    "fx": {
+      "spotlight": {
+        "$value": "rgba(24, 24, 27, 0.08)",
+        "$type": "color",
+        "$description": "Mouse FX 聚光灯主色"
+      },
+      "beam": {
+        "$value": "rgba(24, 24, 27, 0.42)",
+        "$type": "color",
+        "$description": "液态铬银扫光主色"
+      },
+      "grid": {
+        "$value": "rgba(24, 24, 27, 0.055)",
+        "$type": "color",
+        "$description": "瑞士坐标网格线"
+      },
+      "grainOpacity": {
+        "$value": "0",
+        "$type": "number",
+        "$description": "胶片颗粒透明度"
+      }
+    },
+    "radius": {
+      "card": {
+        "$value": "10px",
+        "$type": "dimension",
+        "$description": "极霍精密倒角"
+      }
+    },
+    "font": {
+      "heading": {
+        "$value": "'Inter', 'Noto Sans SC', sans-serif",
+        "$type": "fontFamily",
+        "$description": "极霍标题字体"
+      },
+      "body": {
+        "$value": "'Inter', 'Noto Sans SC', sans-serif",
+        "$type": "fontFamily",
+        "$description": "极霍正文字体"
+      }
+    }
+  }
+}

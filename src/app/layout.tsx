@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "HAWK Brand System",
   description: "A personal technology identity system — 轻奢 · 现代 · 智能",
   icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><text x='8' y='24' font-size='20' fill='%23D4AF37'>H</text></svg>",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23141414'/><path d='M17 15H24V28H40V15H47V49H40V35H24V49H17Z' fill='%23D4AF37'/><circle cx='51' cy='51' r='4' fill='%2339C7B0'/></svg>",
   },
 };
 
@@ -25,16 +25,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                var valid = { dark: 1, light: 1, jihuo: 1, "jihuo-dark": 1, xiaohuo: 1, "xiaohuo-night": 1 };
                 var theme = localStorage.getItem("hawk-theme") || "system";
                 var resolved = theme === "system"
                   ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-                  : theme;
+                  : (valid[theme] ? theme : "light");
                 document.documentElement.setAttribute("data-theme", resolved);
               })();
             `,

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
+import { cn } from "@/lib/cn";
 
 export type SkeletonVariant = "text" | "rect" | "circle";
 
@@ -15,10 +16,6 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   lines?: number;
   /** Optional accessible loading label; wraps output in role="status". */
   label?: string;
-}
-
-function cn(...classes: (string | undefined | false | null)[]): string {
-  return classes.filter(Boolean).join(" ");
 }
 
 function toCssSize(value: string | number | undefined): string | undefined {

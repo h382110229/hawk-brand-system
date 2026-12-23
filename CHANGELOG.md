@@ -2,6 +2,26 @@
 
 All notable changes to `hawk-brand-system` will be documented in this file.
 
+## [0.8.0] - 2026-12-23
+
+### Added
+- **Unified 6-Theme DTCG Architecture (`dark` | `light` | `jihuo` | `jihuo-dark` | `xiaohuo` | `xiaohuo-night`)**:
+  - Added pure neutral achromatic `tokens/color/jihuo.json` & `tokens/color/jihuo-dark.json` (zero blue cast, `10px` precision radius, brushed titanium & liquid chrome) and lake film `tokens/color/xiaohuo.json` & `tokens/color/xiaohuo-night.json` (`#2F4F4F` / `#101A1B` + `#9FB8AD` dominant, `#E3B23C` subtle dot accent, `18px` radius, serif heading stack).
+  - Upgraded `scripts/build-tokens.ts` to emit complete isolated `[data-theme="..."]` CSS variable blocks (preventing inheritance bleed in nested scoped containers) plus `HawkTheme`, `HAWK_THEMES`, and `COLORS_BY_THEME` exports.
+  - Upgraded `scripts/check-tokens.ts` with 6-theme semantic key completeness checks, 54 WCAG AA (≥ 4.5:1) contrast checks, achromatic zero-blue guardrails for `jihuo`/`jihuo-dark`, and non-avian brand term scanning.
+  - Added `build:tokens` / `check:tokens` script aliases in `package.json`, `AGENTS.md`, and `docs/multi-theme-v070-spec.md`.
+- **60fps GPU-Only Motion & Texture Primitives (`src/styles/theme-fx.css`, published to `dist/styles/theme-fx.css`)**:
+  - Added `.fx-beam-rail` (liquid-chrome top sweep rail), `.fx-corner-ticks` (8px corner L-ticks snapping inward on hover), `.fx-swiss-grid` (32px coordinate grid scoped to `jihuo`/`jihuo-dark`), `⌖ / ◈` HUD indicators, `.hawk-btn-primary` diagonal sheen, `.fx-ai-progress-bar`, and `xiaohuo` film grain / `lakeLampBreath`.
+  - Updated `src/styles/mouse-fx.css` to be driven by `--fx-spotlight-color` and `--fx-beam-color`, with automatic degradation on `@media (hover: none)` and `prefers-reduced-motion: reduce`.
+  - Extended `Card` with optional `beam`, `cornerTicks`, and `beamPulse` props (zero `backdrop-filter`).
+- **Pure Geometric `H` Identity System (`<HawkLogo />`)**:
+  - Standardized all UI `<HawkLogo />` variants (`themed`, `classic`, `full`, `mark`, `icon`) on a pure geometric closed-`<path>` uppercase `H` glyph (zero `<text>`, zero complex interlocking monogram in UI), driven by `--brand-badge-{bg,fg,border,dot}` tokens across all 6 themes.
+  - Archived protected source files in `assets/logo-candidates/round6-selected/` and `public/brand/` remain untouched.
+- **Upgraded Showcase & Visual Audit**:
+  - Upgraded `src/app/page.tsx` with opaque crisp single-row desktop header, 6-theme switcher bar, `Cmd/Ctrl + K` quick theme switching, immersive single-theme / 6-theme side-by-side comparison toggle, beam sweep trigger, and live `X·Y` coordinate HUD (`jihuo`/`jihuo-dark`).
+  - Added unit tests (`hawk-logo-theme.test.tsx`, `theme-fx.test.tsx`) and visual audit captures under `deliverables/v070-visual-audit/`.
+  - Fixed Tailwind v4 `text-[var(--color-*)]` color-vs-size ambiguity in `Badge.tsx`, `Button.tsx`, and comparison cards by switching to typed `text-hawk-*` utilities.
+
 ## [0.7.0] - 2026-12-01
 
 > **Visual breaking change (pre-1.0 minor)**: Light Mode palette and light logo assets are intentionally replaced. Downstream consumers pinned to `#4285F4` / white light-mode backgrounds must migrate; Dark Mode is unaffected.
