@@ -332,8 +332,8 @@ describe("CSS variable namespacing", () => {
     expect(fs.existsSync(tailwindThemePath)).toBe(true);
 
     const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf-8"));
-    expect(bundle.$version).toBe("0.7.0");
-    expect(bundle.$metadata.version).toBe("0.7.0");
+    expect(bundle.$version).toBe("0.8.0");
+    expect(bundle.$metadata.version).toBe("0.8.0");
     expect(bundle.$metadata.protectedBrandColors.light).toEqual({
       primary: "#9A6B1F",
       background: "#FAFAF8",

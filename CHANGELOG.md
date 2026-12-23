@@ -2,9 +2,7 @@
 
 All notable changes to `hawk-brand-system` will be documented in this file.
 
-## [0.7.0] - 2026-12-01
-
-> **Visual breaking change (pre-1.0 minor)**: Light Mode palette and light logo assets are intentionally replaced. Downstream consumers pinned to `#4285F4` / white light-mode backgrounds must migrate; Dark Mode is unaffected.
+## [0.8.0] - 2026-12-23
 
 ### Added
 - **Unified 6-Theme DTCG Architecture (`dark` | `light` | `jihuo` | `jihuo-dark` | `xiaohuo` | `xiaohuo-night`)**:
@@ -23,6 +21,10 @@ All notable changes to `hawk-brand-system` will be documented in this file.
   - Upgraded `src/app/page.tsx` with opaque crisp single-row desktop header, 6-theme switcher bar, `Cmd/Ctrl + K` quick theme switching, immersive single-theme / 6-theme side-by-side comparison toggle, beam sweep trigger, and live `X·Y` coordinate HUD (`jihuo`/`jihuo-dark`).
   - Added unit tests (`hawk-logo-theme.test.tsx`, `theme-fx.test.tsx`) and visual audit captures under `deliverables/v070-visual-audit/`.
   - Fixed Tailwind v4 `text-[var(--color-*)]` color-vs-size ambiguity in `Badge.tsx`, `Button.tsx`, and comparison cards by switching to typed `text-hawk-*` utilities.
+
+## [0.7.0] - 2026-12-01
+
+> **Visual breaking change (pre-1.0 minor)**: Light Mode palette and light logo assets are intentionally replaced. Downstream consumers pinned to `#4285F4` / white light-mode backgrounds must migrate; Dark Mode is unaffected.
 
 ### Changed
 - **Light Mode 统一为 Warm Paper + Deep Bronze Gold（Scheme A）**:

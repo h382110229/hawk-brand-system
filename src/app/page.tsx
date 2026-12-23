@@ -184,7 +184,7 @@ export default function Home() {
                 HAWK
               </span>
               <span className="font-[var(--font-family-code)] text-[10px] text-[var(--color-text-secondary)]">
-                霍克 · v0.7.0
+                霍克 · v0.8.0
               </span>
             </div>
           </div>
@@ -1032,7 +1032,7 @@ export default function Home() {
               </div>
               <Toast
                 open={toastOpen}
-                title="Building HAWK v0.7.0 Token Bundle"
+                title="Building HAWK v0.8.0 Token Bundle"
                 description="6 themes compiled with WCAG AA & achromatic verification..."
                 status={toastProgress >= 100 ? "success" : "running"}
                 progress={toastProgress}
@@ -1044,7 +1044,7 @@ export default function Home() {
 
         {/* Footer */}
         <footer className="text-center py-8 border-t border-[var(--color-border-default)] text-[var(--color-text-secondary)] text-[var(--font-size-sm)]">
-          HAWK（霍克）Brand System · v0.7.0 Unified 6-Theme Architecture
+          HAWK（霍克）Brand System · v0.8.0 Unified 6-Theme Architecture
         </footer>
       </div>
 

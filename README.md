@@ -1,16 +1,35 @@
-# HAWK Brand System (`v0.7.0`)
+# HAWK（霍克）Brand System (`v0.8.0`)
 
-个人技术品牌的视觉设计系统 — Design Token 单一事实源、受保护品牌资产、60fps Mouse FX、组件原语与跨端工程规范。
+个人技术品牌的统一视觉设计系统 — **6 套官方 `data-theme` 配色模式**、Design Token 单一事实源、纯几何 `H` 徽章系统、60fps GPU 动效原语与跨端工程规范。
 
-## 定位与受保护品牌资产
+## 定位与 6 套官方主题速查表
 
-**轻奢 · 现代 · 智能**
+唯一自有品牌 **Hawk（霍克）**，纯几何字母 `Hawk` / `HAWK` / `H` + 中文音译「霍克」。下游应用只需切换根元素 `data-theme` 属性即可整套切换配色、圆角、字体栈、`H` 徽章色板与专属微动效：
 
-品牌名 **HAWK**，以四字母几何交织为核心视觉元素，双色彩模式并存：
-- **Dark Mode**：`#D4AF37`（Hawk Gold） / `#0A0A0A`（Obsidian）—— 保持不变
-- **Light Mode (Scheme A)**：`#9A6B1F`（Deep Bronze Gold） / `#FAFAF8`（Warm Paper Canvas）
-- **统一 Logo 徽章**：两种模式均使用 `#141414` 黑底 + `#D4AF37` 金线四字母交织标识，深浅模式切换保留 100% 品牌连续性
-- **受保护 Logo 资产**：`assets/logo-candidates/round6-selected/{dark,light}/{full,mark,icon}.svg` 及 `public/brand/` 不可变更，`pnpm tokens:check` 内置不可变校验守卫。
+| `data-theme` | 中文名 / 定位 | 画布 / 卡片 | 主强调 | 圆角 | 质感与适用场景 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `dark`（默认） | 霍克黑金 · Obsidian Gold | `#0A0A0A` / `#141414` | `#D4AF37` | `16px` | 受保护主线暗色、1px 顶部高光；监控舱/主站 |
+| `light` | 霍克暖纸 · Warm Bronze | `#FAFAF8` / `#F3F2EE` | `#9A6B1F` | `16px` | 暖纸青铜主线、WCAG AA；昼夜配对 |
+| `jihuo` | 极霍冷白 · Titanium Lab | `#F8F8F8` / `#FFFFFF` | `#18181B` | `10px` | 纯中性无彩色（零蓝）、拉丝钛银、瑞士网格；极客工具 |
+| `jihuo-dark` | 极霍暗夜 · Titanium Night | `#0A0A0C` / `#121215` | `#E4E4E7` | `10px` | 深空炭黑、液态铬银扫光、坐标 HUD；终端/AI 网关 |
+| `xiaohuo` | 小霍湖影 · Lake Film | `#EFECE4` / `#F8F6F0` | `#2F4F4F` | `18px` | 深湖影蓝绿、衬线标题、胶片颗粒；随笔/博客 |
+| `xiaohuo-night` | 小霍夜湖 · Night Lake | `#101A1B` / `#172425` | `#9FB8AD` | `18px` | 深松湖夜、水滴浅青、银杏暖灯呼吸；夜间阅读/写作 |
+
+- **受保护源资产**：`tokens/color/dark.json` / `tokens/color/light.json` 核心源色、`assets/logo-candidates/round6-selected/` 与 `public/brand/` 不可篡改，`pnpm check:tokens` 内置自动守卫（含 54 组 WCAG AA 对比度与 `jihuo` 无蓝色检测）。
+
+## `<HawkLogo />` 纯几何 `H` 标志用法
+
+所有 UI 变体统一共用同一闭合 `<path>` 纯几何大写 `H`（零 `<text>`、零复杂互锁图形），自动跟随 `--brand-badge-{bg,fg,border,dot}` 语义变量：
+
+```tsx
+import { HawkLogo } from "hawk-brand-system";
+
+<HawkLogo />                              {/* 默认 themed：6 主题共振 H 徽章 */}
+<HawkLogo variant="classic" />            {/* classic：锁定经典黑金 H 徽章 */}
+<HawkLogo variant="mark" />               {/* mark：无框极简 H 字形 */}
+<HawkLogo variant="icon" width={32} height={32} />
+<HawkLogo variant="full" height={40} />   {/* full：H 徽章 + 纯几何路径 HAWK 横版组合 */}
+```
 
 ### Light Mode 配色（Warm Paper + Deep Bronze Gold）
 
@@ -72,10 +91,25 @@ hawk-brand-system/
 
 ## 下游消费方式
 
-- **W3C DTCG 聚合包**：`tokens/tokens.json`
-- **CSS 变量**：`src/styles/generated-tokens.css`
-- **Tailwind CSS v4**：`src/styles/tailwind-theme.css`（`@theme inline` 映射 `--color-hawk-*`、`--shadow-hawk-*`、`--spacing-sidebar`、`--ease-hawk-*`）
-- **TypeScript 数据**：`src/lib/generated-token-data.ts`
+```css
+/* 全局样式入口（按顺序引入） */
+@import "hawk-brand-system/styles/generated-tokens.css";
+@import "hawk-brand-system/styles/mouse-fx.css";
+@import "hawk-brand-system/styles/theme-fx.css";
+```
+
+```tsx
+// Card 可选启用液态铬银扫光细线 (.fx-beam-rail) 与精密四角刻度咬合 (.fx-corner-ticks)
+<Card surface="elevated" fx="glow-border" beam cornerTicks>
+  Content
+</Card>
+```
+
+- **W3C DTCG 聚合包**：`tokens/tokens.json`（含 6 套主题与元数据）
+- **CSS 变量**：`dist/styles/generated-tokens.css`（完整独立 `[data-theme="..."]` 变量块，支持嵌套隔离）
+- **60fps 主题动效原语**：`dist/styles/theme-fx.css`（零毛玻璃，自动降级于 `hover: none` 与 `prefers-reduced-motion: reduce`）
+- **Tailwind CSS v4**：`dist/styles/tailwind-theme.css`（`@theme inline` 映射 `--color-hawk-*`、`--shadow-hawk-*`、`--spacing-sidebar`、`--ease-hawk-*`）
+- **TypeScript 数据**：`src/lib/generated-token-data.ts`（导出 `HawkTheme`、`HAWK_THEMES`、`COLORS_BY_THEME`）
 
 ## 本地全量校验
 
